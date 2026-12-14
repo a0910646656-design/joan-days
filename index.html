@@ -7,33 +7,35 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="安日 JOAN" />
   <title>安日 JOAN DAYS</title>
+
+  <!-- ==================== ⚙️ 連線設定區（只要改這兩行） ==================== -->
+  <script>
+    const SUPABASE_URL = 'https://fjmixwkgjubmdcwycaqi.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqbWl4d2tnanVibWRjd3ljYXFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzQ3NTUsImV4cCI6MjExMjU1MDc1NX0.waL_XVlNDli6AxRYYmGYHUyi1MiPy96cC008rhEITns';
+  </script>
+  <!-- ======================================================================= -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --dusty-pink: #E8CFCE;   /* 灰粉（主色） */
-      --milktea-pink: #F4E9E5; /* 奶茶粉 */
-      --cream-white: #F8F4EF;  /* 奶油白 */
-      --rose-gray: #C9B6B0;    /* 玫瑰灰 */
-      --warm-taupe: #82716E;   /* 暖灰褐 */
-
-      --bg: var(--cream-white);
+      --bg: #FDF4F6;          /* 柔粉白 */
       --card: #FFFFFF;
-      --soft: var(--milktea-pink);
-      --primary: var(--dusty-pink);
-      --accent: var(--rose-gray);
-      --taupe: var(--warm-taupe);
-      --text: #4A3F3D;
-      --muted: var(--warm-taupe);
-      --border: #EAE0DC;
-      --danger: #C86D68;
+      --soft: #FCEBF0;        /* 淡櫻花粉 */
+      --primary: #F2C2CC;     /* 甜玫瑰粉 */
+      --accent: #D98FA0;      /* 乾燥玫瑰（按鈕與進度條） */
+      --text: #5C4549;        /* 暖可可褐 */
+      --muted: #8E7177;
+      --border: #F4DCE2;
+      --danger: #D1606E;
+      --success: #5D9C79;
       --radius: 20px;
-      --shadow: 0 4px 16px rgba(130, 113, 110, 0.06);
+      --shadow: 0 4px 16px rgba(217, 143, 160, 0.09);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 88px 0;
+      padding: 0 0 92px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -43,7 +45,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(248, 244, 239, 0.92);
+      background: rgba(253, 244, 246, 0.92);
       backdrop-filter: blur(10px);
       padding: 14px 20px;
       text-align: center;
@@ -62,15 +64,30 @@
       padding: 16px;
     }
     .banner {
-      background: linear-gradient(135deg, var(--dusty-pink) 0%, var(--milktea-pink) 100%);
+      background: linear-gradient(135deg, #F5C9D3 0%, #FCEBF0 100%);
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 16px;
-      border: 1px solid #E2C6C5;
+      border: 1px solid #F0BDC8;
     }
-    .banner .sub { font-size: 12px; color: var(--warm-taupe); letter-spacing: 1px; font-weight: 600; }
-    .banner .date { font-size: 26px; font-weight: 700; margin: 4px 0; color: var(--text); }
-    .banner .baby-age { font-size: 14px; color: #5E504E; font-weight: 500; }
+    .banner .sub { font-size: 12px; color: var(--muted); letter-spacing: 1px; font-weight: 600; }
+    .banner .date { font-size: 26px; font-weight: 700; margin: 4px 0; }
+    .banner .baby-age { font-size: 14px; color: var(--text); font-weight: 500; }
+
+    .watch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F8DCE3;
+      color: var(--text);
+      border: 1px solid #F0C4CF;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      width: 100%;
+      margin-bottom: 14px;
+    }
 
     .card {
       background: var(--card);
@@ -79,6 +96,10 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
+    }
+    .card-pink {
+      background: linear-gradient(135deg, #F4C5D0 0%, #F9DCE3 100%);
+      border: 1px solid #ECB5C2;
     }
     .card-header {
       display: flex;
@@ -93,39 +114,31 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      color: var(--text);
     }
     .link-btn {
       background: none;
       border: none;
-      color: var(--warm-taupe);
+      color: var(--accent);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .stat-box {
       background: var(--soft);
       border-radius: 14px;
       padding: 12px 14px;
+      border: 1px solid #F7E0E6;
     }
-    .stat-label { font-size: 12px; color: var(--warm-taupe); font-weight: 500; }
-    .stat-value { font-size: 22px; font-weight: 700; margin: 2px 0; color: var(--text); }
-    .stat-sub { font-size: 11px; color: var(--warm-taupe); }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .stat-value { font-size: 21px; font-weight: 700; margin: 2px 0; color: var(--text); }
+    .stat-sub { font-size: 11px; color: var(--muted); }
 
     .tip-box {
       background: var(--soft);
-      border-left: 3px solid var(--rose-gray);
+      border-left: 3px solid var(--accent);
       border-radius: 12px;
       padding: 11px 14px;
       font-size: 13px;
@@ -134,56 +147,36 @@
     }
 
     .progress-wrap { margin: 10px 0; }
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 5px;
-    }
-    .progress-bar {
-      height: 8px;
-      background: var(--soft);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--rose-gray);
-      border-radius: 99px;
-      transition: width 0.3s ease;
-    }
+    .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .progress-bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s ease; }
 
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .btn {
-      border: 1px solid #DFC3C2;
+      border: none;
       border-radius: 99px;
-      padding: 9px 18px;
+      padding: 10px 18px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      background: var(--dusty-pink);
-      color: var(--text);
-      transition: opacity 0.15s, background 0.15s;
+      background: var(--accent);
+      color: #FFFFFF;
+      transition: opacity 0.15s;
     }
-    .btn:active { opacity: 0.75; }
+    .btn:active { opacity: 0.78; }
     .btn-outline {
-      background: var(--cream-white);
+      background: var(--bg);
       color: var(--text);
-      border: 1px solid var(--rose-gray);
+      border: 1px solid var(--primary);
       font-weight: 600;
     }
     .btn-sm { padding: 6px 14px; font-size: 12px; }
 
-    .pill-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-    }
+    .pill-tabs { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; }
     .pill-tab {
       border: 1px solid var(--border);
       background: #FFFFFF;
-      color: var(--warm-taupe);
+      color: var(--muted);
       border-radius: 99px;
       padding: 7px 16px;
       font-size: 13px;
@@ -192,51 +185,107 @@
       white-space: nowrap;
     }
     .pill-tab.active {
-      background: var(--dusty-pink);
+      background: var(--primary);
       color: var(--text);
-      border-color: #DFC3C2;
+      border-color: var(--primary);
     }
 
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .form-row { display: flex; gap: 8px; margin-bottom: 10px; }
     input, select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--cream-white);
+      background: var(--bg);
       color: var(--text);
       font-size: 14px;
       font-family: inherit;
     }
-    input::placeholder { color: #A69794; }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--rose-gray);
-      background: #FFFFFF;
-    }
+    input::placeholder { color: #B5999F; }
+    input:focus, select:focus { outline: none; border-color: var(--accent); background: #FFFFFF; }
 
     .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
       gap: 10px;
     }
     .list-item:last-child { border-bottom: none; }
-    .list-main { font-size: 14px; font-weight: 600; color: var(--text); }
-    .list-sub { font-size: 12px; color: var(--warm-taupe); }
-    .del-btn {
-      background: none;
-      border: none;
-      color: var(--rose-gray);
-      font-size: 16px;
+    .list-item.clickable {
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 11px 10px;
+      margin: 0 -10px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    .list-item.clickable:active, .list-item.clickable:hover { background: var(--soft); }
+    .list-main { font-size: 14px; font-weight: 600; color: var(--text); }
+    .list-sub { font-size: 12px; color: var(--muted); }
+    .del-btn { background: none; border: none; color: #C9A6AE; font-size: 16px; cursor: pointer; padding: 4px 8px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .tag.done { background: #E9F5EE; color: #447D5D; border-color: #C9E6D5; }
+    .tag.warn { background: #FDECEF; color: #C75668; border-color: #F6C8D1; }
+
+    .vaccine-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .vaccine-row:last-child { border-bottom: none; }
+    .vax-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--accent);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .vax-check.checked { background: var(--accent); }
+    .vax-done-text { text-decoration: line-through; opacity: 0.6; }
+
+    /* Modal 彈窗（點日期看餐點細項） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(92, 69, 73, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-sheet {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px 32px;
+      box-shadow: 0 -8px 28px rgba(92, 69, 73, 0.15);
     }
 
     .bottom-nav {
@@ -244,12 +293,12 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(248, 244, 239, 0.96);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 30;
     }
     .nav-item {
@@ -259,18 +308,15 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      color: #A69794;
+      color: #B4969C;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      min-width: 72px;
-      padding: 4px 12px;
+      min-width: 58px;
+      padding: 5px 8px;
       border-radius: 14px;
     }
-    .nav-item.active {
-      color: var(--text);
-      background: var(--dusty-pink);
-    }
+    .nav-item.active { color: var(--accent); background: var(--soft); }
     .nav-icon { font-size: 18px; }
 
     .hidden { display: none !important; }
@@ -279,22 +325,21 @@
       top: 64px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--warm-taupe);
+      background: var(--text);
       color: #FFFFFF;
       padding: 8px 18px;
       border-radius: 99px;
       font-size: 13px;
-      font-weight: 500;
-      z-index: 50;
+      z-index: 70;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
     }
     .toast.show { opacity: 1; }
     .demo-alert {
-      background: var(--milktea-pink);
-      color: var(--warm-taupe);
-      border: 1px solid var(--dusty-pink);
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--primary);
       padding: 10px 14px;
       border-radius: 12px;
       font-size: 12px;
@@ -311,15 +356,23 @@
 
   <main class="container">
     <div id="demoAlert" class="demo-alert hidden">
-      ⚠️ 尚未填入 Supabase URL 與 Anon Key，目前為本機預覽模式（重新整理後資料不會保留）。
+      ⚠️ 尚未填入 Supabase URL 與 Anon Key（請改網頁最上方第 11～12 行），目前為預覽模式。
     </div>
 
-    <!-- ================= 總覽頁 ================= -->
+    <!-- ================= 1. 總覽頁 ================= -->
     <section id="tab-home">
       <div class="banner">
         <div class="sub">JOAN DAYS · 總覽</div>
         <div class="date" id="todayLabel">--/--</div>
         <div class="baby-age" id="homeBabyAge">栗子 🌰 計算中...</div>
+      </div>
+
+      <!-- 疫苗提醒橫幅（有未完成疫苗時顯示） -->
+      <div id="homeVaccineAlert" class="card hidden" style="padding:14px 16px; background:var(--soft); cursor:pointer;" onclick="switchTab('baby')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:13px; font-weight:700;" id="homeVaccineText">💉 疫苗提醒</div>
+          <span class="link-btn">查看 ›</span>
+        </div>
       </div>
 
       <!-- 今日飲食摘要 -->
@@ -343,16 +396,17 @@
         <div class="tip-box" id="homeDietTip">💡 載入今日飲食建議中...</div>
       </div>
 
-      <!-- 喝水與步數 -->
+      <!-- Apple Watch 同步與喝水 -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">💧 喝水與活動</h2>
+          <h2 class="card-title">💧 喝水與 Apple Watch</h2>
           <button class="link-btn" onclick="switchTab('health', 'daily')">詳細 ›</button>
         </div>
+        <div class="watch-pill" id="homeWatchBadge">⌚ Apple Watch 待同步（或手動更新）</div>
         <div class="progress-wrap">
           <div class="progress-top">
             <span>喝水</span>
-            <span id="homeWaterText" style="color:var(--warm-taupe); font-weight:600;">0 / 2070 ml</span>
+            <span id="homeWaterText" style="color:var(--muted); font-weight:600;">0 / 2070 ml</span>
           </div>
           <div class="progress-bar"><div class="progress-fill" id="homeWaterBar" style="width:0%"></div></div>
         </div>
@@ -374,51 +428,44 @@
         </div>
       </div>
 
-      <!-- 健康體重摘要 -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">♡ 減重進度</h2>
-          <button class="link-btn" onclick="switchTab('health', 'overview')">紀錄 ›</button>
+      <!-- 體重與毛線雙摘要 -->
+      <div class="grid-2">
+        <div class="card" style="padding:14px; cursor:pointer;" onclick="switchTab('health', 'overview')">
+          <div class="stat-label">♡ 最新體重</div>
+          <div class="stat-value" id="homeWeight">-- kg</div>
+          <div class="stat-sub" id="homeWeightDiff">已減 -- kg</div>
         </div>
-        <div class="grid-2">
-          <div class="stat-box">
-            <div class="stat-label">最新體重</div>
-            <div class="stat-value" id="homeWeight">-- kg</div>
-            <div class="stat-sub" id="homeWeightDiff">已減 -- kg</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">短程目標 63.5 kg</div>
-            <div class="stat-value" id="homeShortDiff">差 -- kg</div>
-            <div class="stat-sub" id="homeShortDays">剩 -- 天</div>
-          </div>
+        <div class="card card-pink" style="padding:14px; cursor:pointer;" onclick="switchTab('yarn')">
+          <div class="stat-label">🧶 毛線累計淨賺</div>
+          <div class="stat-value" id="homeYarnProfit">$0</div>
+          <div class="stat-sub" id="homeYarnSub">點此查看損益 ›</div>
         </div>
       </div>
 
-      <!-- 栗子摘要 -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🌰 栗子最新測量</h2>
-          <button class="link-btn" onclick="switchTab('baby')">紀錄 ›</button>
+      <!-- 本月日常支出摘要 -->
+      <div class="card" style="cursor:pointer;" onclick="switchTab('finance')">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h2 class="card-title">👛 本月日常記帳</h2>
+          <span class="link-btn">記一筆 ›</span>
         </div>
         <div class="grid-2">
           <div class="stat-box">
-            <div class="stat-label">身高</div>
-            <div class="stat-value" id="homeBabyH">--</div>
+            <div class="stat-label">本月支出</div>
+            <div class="stat-value" id="homeMonthExp">$0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">體重</div>
-            <div class="stat-value" id="homeBabyW">-- kg</div>
+            <div class="stat-label">本月結餘</div>
+            <div class="stat-value" id="homeMonthBal">$0</div>
           </div>
         </div>
-        <div class="list-sub" style="margin-top:10px;" id="homeBabyDate">最新測量：--</div>
       </div>
     </section>
 
-    <!-- ================= 健康頁 ================= -->
+    <!-- ================= 2. 健康頁 ================= -->
     <section id="tab-health" class="hidden">
       <div style="margin-bottom:12px;">
         <h2 style="margin:0 0 4px 0; font-size:22px;">健康</h2>
-        <div class="list-sub" id="healthHeaderSub">目標體重 55 kg · 熱量 1400 kcal · 蛋白質 90g · 喝水 2070ml</div>
+        <div class="list-sub">目標體重 55 kg · 熱量 1400 kcal · 蛋白質 90g · 喝水 2070ml</div>
       </div>
 
       <div class="pill-tabs">
@@ -454,13 +501,12 @@
             <input type="number" step="0.1" id="inputWeight" placeholder="記今天的體重，例如：67.5" />
             <button class="btn" style="white-space:nowrap;" onclick="saveWeight()">⚖️ 記下</button>
           </div>
-
           <div id="goalBars" style="margin-top:14px;"></div>
         </div>
 
         <div class="card">
           <h3 class="card-title" style="margin-bottom:10px;">📈 體重趨勢</h3>
-          <canvas id="weightChart" height="180"></canvas>
+          <canvas id="weightChart" height="185"></canvas>
         </div>
       </div>
 
@@ -469,7 +515,7 @@
         <div class="card">
           <h3 class="card-title" style="margin-bottom:12px;">➕ 新增今日飲食</h3>
           <div class="form-row">
-            <select id="mealType" style="max-width:110px;">
+            <select id="mealType" style="max-width:105px;">
               <option value="早餐">早餐</option>
               <option value="午餐">午餐</option>
               <option value="晚餐">晚餐</option>
@@ -494,8 +540,9 @@
         </div>
       </div>
 
-      <!-- 健康子頁 3：每日紀錄（步數／運動／歷史） -->
+      <!-- 健康子頁 3：每日紀錄（點擊可看當日餐點細項） -->
       <div id="health-daily" class="hidden">
+        <div class="watch-pill" id="healthWatchBadge">⌚ Apple Watch 同步狀態</div>
         <div class="card">
           <h3 class="card-title" style="margin-bottom:12px;">🏃 更新今日步數與運動</h3>
           <div class="form-row">
@@ -509,27 +556,45 @@
         </div>
 
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:10px;">📅 歷史每日紀錄</h3>
+          <div class="card-header">
+            <h3 class="card-title">📅 歷史每日紀錄</h3>
+            <span class="list-sub">點日期看吃了什麼 ›</span>
+          </div>
           <div id="historyList"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 栗子（育兒）頁 ================= -->
+    <!-- ================= 3. 栗子（育兒＋疫苗）頁 ================= -->
     <section id="tab-baby" class="hidden">
-      <div style="margin-bottom:12px;">
-        <h2 style="margin:0 0 4px 0; font-size:22px;">栗子 🌰</h2>
-        <div class="list-sub" id="babyHeaderSub">計算月齡中...</div>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title" style="margin-bottom:10px;">🎂 栗子的生日</h3>
-        <div class="form-row">
-          <input type="date" id="inputBabyBirthday" value="2024-08-27" />
-          <button class="btn" style="white-space:nowrap;" onclick="saveBabyBirthday()">儲存</button>
+      <div class="card" style="display:flex; align-items:center; gap:14px;">
+        <div style="width:52px; height:52px; border-radius:50%; background:var(--soft); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">🌰</div>
+        <div>
+          <h2 style="margin:0; font-size:20px;">栗子</h2>
+          <div class="list-sub" id="babyHeaderSub" style="margin-top:2px;">計算中...</div>
         </div>
       </div>
 
+      <!-- 疫苗接種提醒 -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">💉 疫苗接種提醒</h3>
+          <span class="list-sub" id="vaxProgressText">0 / 0</span>
+        </div>
+        <div id="vaccineList"></div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+          <div class="form-row">
+            <input type="text" id="vaxTitle" placeholder="新增自費／年度疫苗（例：腸病毒）" />
+          </div>
+          <div class="form-row">
+            <input type="text" id="vaxDueLabel" placeholder="預計接種時程（例：2027/01）" />
+            <button class="btn btn-sm" style="white-space:nowrap;" onclick="addVaccine()">+ 新增</button>
+          </div>
+        </div>
+        <div class="tip-box">💡 前往衛生所或診所施打時，請攜帶兒童健康手冊與健保卡。</div>
+      </div>
+
+      <!-- 最新測量 -->
       <div class="card">
         <h3 class="card-title" style="margin-bottom:12px;">📏 最新測量</h3>
         <div class="grid-3" style="margin-bottom:12px;">
@@ -546,14 +611,12 @@
             <div class="stat-value" style="font-size:18px;" id="bLatestHead">--</div>
           </div>
         </div>
-        <div class="list-sub" id="bShoeTip">建議鞋長：測量時填腳長就會推估</div>
+        <div class="list-sub" id="bShoeTip">建議鞋長：測量時填腳長就會自動推估</div>
       </div>
 
       <div class="card">
         <h3 class="card-title" style="margin-bottom:12px;">➕ 新增測量</h3>
-        <div class="form-row">
-          <input type="date" id="bRecDate" />
-        </div>
+        <div class="form-row"><input type="date" id="bRecDate" /></div>
         <div class="form-row">
           <input type="number" step="0.1" id="bRecH" placeholder="身高 (cm)" />
           <input type="number" step="0.1" id="bRecW" placeholder="體重 (kg)" />
@@ -575,8 +638,140 @@
         <div id="babyHistoryList"></div>
       </div>
     </section>
+
+    <!-- ================= 4. 記帳頁 ================= -->
+    <section id="tab-finance" class="hidden">
+      <div class="card-header" style="margin-bottom:12px;">
+        <h2 style="margin:0; font-size:22px;">記帳 · 收支明細</h2>
+        <input type="month" id="finMonthFilter" style="width:auto; padding:6px 10px; font-size:13px;" onchange="renderFinance()" />
+      </div>
+
+      <div class="card">
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">本月支出</div>
+            <div class="stat-value" style="font-size:17px; color:var(--danger);" id="finExp">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">本月收入</div>
+            <div class="stat-value" style="font-size:17px; color:var(--success);" id="finInc">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">本月結餘</div>
+            <div class="stat-value" style="font-size:17px;" id="finBal">$0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;">➕ 新增記帳</h3>
+        <div class="form-row">
+          <select id="finType" style="max-width:95px;">
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+          </select>
+          <select id="finCategory" style="max-width:110px;">
+            <option value="餐飲">🍱 餐飲</option>
+            <option value="育兒">🌰 育兒</option>
+            <option value="日用">🧻 日用</option>
+            <option value="購物">🛍️ 購物</option>
+            <option value="交通">🚗 交通</option>
+            <option value="醫療">💊 醫療</option>
+            <option value="薪資/獎金">💰 收入</option>
+            <option value="其他">📌 其他</option>
+          </select>
+          <input type="date" id="finDate" />
+        </div>
+        <div class="form-row">
+          <input type="text" id="finTitle" placeholder="項目名稱（例：午餐便當、尿布）" />
+          <input type="number" id="finAmount" placeholder="金額" style="max-width:110px;" />
+        </div>
+        <button class="btn" style="width:100%;" onclick="addFinance()">+ 新增記帳</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📋 當月明細</h3>
+          <span class="list-sub" id="finCount">0 筆</span>
+        </div>
+        <div id="finList"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. 毛線專區頁 ================= -->
+    <section id="tab-yarn" class="hidden">
+      <div style="margin-bottom:12px;">
+        <h2 style="margin:0 0 4px 0; font-size:22px;">毛線專區 🧶</h2>
+        <div class="list-sub">手作接單收入與線材成本獨立結算</div>
+      </div>
+
+      <div class="card card-pink">
+        <div class="stat-label" style="color:var(--text);">毛線累計淨賺（收入 − 成本）</div>
+        <div style="font-size:32px; font-weight:800; margin:6px 0;" id="yarnNetProfit">$0</div>
+        <div class="list-sub" id="yarnMonthNote" style="color:var(--text);">本月淨賺 $0</div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card" style="margin-bottom:0; padding:14px;">
+          <div class="stat-label">作品總收入</div>
+          <div class="stat-value" style="color:var(--success);" id="yarnTotalInc">$0</div>
+          <div class="stat-sub" id="yarnIncCount">0 筆訂單</div>
+        </div>
+        <div class="card" style="margin-bottom:0; padding:14px;">
+          <div class="stat-label">毛線／包材成本</div>
+          <div class="stat-value" style="color:var(--danger);" id="yarnTotalCost">$0</div>
+          <div class="stat-sub" id="yarnCostCount">0 筆採購</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;">➕ 記錄毛線收支</h3>
+        <div class="form-row">
+          <select id="yarnType" onchange="onYarnTypeChange()" style="max-width:120px;">
+            <option value="income">🧶 作品收入</option>
+            <option value="cost">📦 材料成本</option>
+          </select>
+          <select id="yarnStatus">
+            <option value="待製作">待製作</option>
+            <option value="製作中">製作中</option>
+            <option value="已出貨">已出貨</option>
+            <option value="已完成" selected>已完成</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="yarnTitle" placeholder="品項（例：編織小熊吊飾、牛奶棉線）" />
+          <input type="number" id="yarnAmount" placeholder="金額" style="max-width:110px;" />
+        </div>
+        <div class="form-row">
+          <input type="date" id="yarnDate" />
+          <button class="btn" style="white-space:nowrap;" onclick="addYarn()">加入紀錄</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📋 訂單與材料明細</h3>
+          <span class="list-sub">點狀態可切換</span>
+        </div>
+        <div id="yarnList"></div>
+      </div>
+    </section>
   </main>
 
+  <!-- 點擊歷史日期彈出的餐點細項視窗 -->
+  <div id="dayModal" class="modal-backdrop hidden" onclick="closeDayModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="card-header" style="margin-bottom:8px;">
+        <h3 class="card-title" id="modalDateTitle">飲食明細</h3>
+        <button class="del-btn" style="font-size:20px;" onclick="closeDayModal()">✕</button>
+      </div>
+      <div class="list-sub" id="modalDaySummary" style="margin-bottom:14px;"></div>
+      <div id="modalMealsBody"></div>
+      <button class="btn btn-outline" style="width:100%; margin-top:16px;" onclick="closeDayModal()">關閉</button>
+    </div>
+  </div>
+
+  <!-- 底部 5 分頁導覽列 -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
       <span class="nav-icon">🏠</span><span>總覽</span>
@@ -587,48 +782,58 @@
     <button class="nav-item" data-tab="baby" onclick="switchTab('baby')">
       <span class="nav-icon">🌰</span><span>栗子</span>
     </button>
+    <button class="nav-item" data-tab="finance" onclick="switchTab('finance')">
+      <span class="nav-icon">👛</span><span>記帳</span>
+    </button>
+    <button class="nav-item" data-tab="yarn" onclick="switchTab('yarn')">
+      <span class="nav-icon">🧶</span><span>毛線</span>
+    </button>
   </nav>
 
   <script>
-    // ========================================================
-    // 👇 請填入久安的 Supabase Project URL 與 Anon Key
-    // ========================================================
-    const SUPABASE_URL = 'https://fjmixwkgjubmdcwycaqi.supabase.co/rest/v1/';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqbWl4d2tnanVibWRjd3ljYXFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzQ3NTUsImV4cCI6MjExMjU1MDc1NX0.waL_XVlNDli6AxRYYmGYHUyi1MiPy96cC008rhEITns';
+    const BABY_NAME = '栗子';
+    const BABY_BIRTHDAY = '2024-08-27'; // 固定生日，不可誤改
 
     const isDemo = SUPABASE_URL.includes('你的專案ID') || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('你的_');
     const sb = isDemo ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // 預設狀態（連線成功後會由 Supabase 覆蓋）
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     const state = {
-      today: new Date().toISOString().slice(0, 10),
+      today: getLocalDateStr(),
       profile: {
-        start_weight: 69.0,
-        start_date: '2026-11-10',
-        short_goal_weight: 63.5,
-        short_goal_date: '2027-01-31',
-        mid_goal_weight: 59.0,
-        mid_goal_date: '2027-03-31',
-        final_goal_weight: 55.0,
-        final_goal_date: '2027-05-31',
-        kcal_limit: 1400,
-        protein_goal: 90,
-        water_goal: 2070,
-        step_goal: 8000
+        start_weight: 69.0, start_date: '2026-11-10',
+        short_goal_weight: 63.5, short_goal_date: '2027-01-31',
+        mid_goal_weight: 59.0, mid_goal_date: '2027-03-31',
+        final_goal_weight: 55.0, final_goal_date: '2027-05-31',
+        kcal_limit: 1400, protein_goal: 90, water_goal: 2070, step_goal: 8000
       },
       dailyLogs: [
         { log_date: '2026-11-10', weight: 69.0, steps: 3990, exercise_kcal: 0, water_ml: 1200, total_kcal: 1293, total_protein: 116 },
         { log_date: '2026-12-10', weight: 67.6, steps: 6599, exercise_kcal: 0, water_ml: 2125, total_kcal: 1481, total_protein: 127 },
         { log_date: '2026-12-11', weight: 67.8, steps: 889, exercise_kcal: 0, water_ml: 0, total_kcal: 478, total_protein: 44 }
       ],
-      todayMeals: [
-        { id: 1, log_date: '2026-12-11', meal_type: '早餐', content: '高蛋白（抹香奶綠口味）、兩顆水煮蛋', kcal: 278, protein: 38 },
-        { id: 2, log_date: '2026-12-11', meal_type: '午餐', content: '水煎包', kcal: 200, protein: 6 }
+      allMeals: [
+        { id: 1, log_date: '2026-12-10', meal_type: '早餐', content: '高蛋白（莊園巧克力）+2顆水煮蛋', kcal: 298, protein: 39 },
+        { id: 2, log_date: '2026-12-10', meal_type: '午餐', content: '雞肉73g+水煮花椰菜高麗菜364g', kcal: 220, protein: 29 },
+        { id: 3, log_date: '2026-12-10', meal_type: '晚餐', content: '兩腳丫兩隻雞腿、七里香、馬鈴薯、藍莓起司麻糬蛋糕半片', kcal: 820, protein: 59 },
+        { id: 4, log_date: '2026-12-11', meal_type: '早餐', content: '高蛋白（抹香奶綠口味）、兩顆水煮蛋', kcal: 278, protein: 38 },
+        { id: 5, log_date: '2026-12-11', meal_type: '午餐', content: '水煎包', kcal: 200, protein: 6 }
       ],
-      babyProfile: { name: '栗子', birthday: '2024-08-27' },
-      babyRecords: [
-        { id: 1, record_date: '2026-12-11', height_cm: null, weight_kg: 15.0, head_cm: null, foot_cm: null }
-      ]
+      babyRecords: [{ id: 1, record_date: '2026-12-11', height_cm: null, weight_kg: 15.0, head_cm: null, foot_cm: null }],
+      vaccines: [
+        { id: 1, title: '五合一疫苗 第四劑', due_label: '1歲6個月', is_done: true },
+        { id: 2, title: 'A型肝炎疫苗 第二劑', due_label: '1歲6個月', is_done: true },
+        { id: 3, title: '2歲公費流感疫苗', due_label: '每年秋冬', is_done: false },
+        { id: 4, title: '日本腦炎活性減毒疫苗 第二劑', due_label: '2歲3個月', is_done: false }
+      ],
+      finance: [],
+      yarn: []
     };
 
     let weightChartInst = null;
@@ -647,14 +852,13 @@
       return `${d.getMonth() + 1}/${d.getDate()}（${days[d.getDay()]}）`;
     }
 
-    function calcBabyAge(birthdayStr, targetDateStr = state.today) {
-      const b = new Date(birthdayStr + 'T00:00:00');
+    function calcBabyAge(targetDateStr = state.today) {
+      const b = new Date(BABY_BIRTHDAY + 'T00:00:00');
       const t = new Date(targetDateStr + 'T00:00:00');
       let months = (t.getFullYear() - b.getFullYear()) * 12 + (t.getMonth() - b.getMonth());
       if (t.getDate() < b.getDate()) months--;
-      const y = Math.floor(months / 12);
-      const m = months % 12;
-      return { totalMonths: Math.max(0, months), text: `${y}歲${m}個月` };
+      months = Math.max(0, months);
+      return { totalMonths: months, text: `${Math.floor(months / 12)}歲${months % 12}個月` };
     }
 
     function daysUntil(targetDateStr) {
@@ -678,27 +882,36 @@
 
     // ================= 資料載入 =================
     async function loadAllData() {
+      document.getElementById('finMonthFilter').value = state.today.slice(0, 7);
+      document.getElementById('finDate').value = state.today;
+      document.getElementById('yarnDate').value = state.today;
+      document.getElementById('bRecDate').value = state.today;
+
       if (isDemo) {
         document.getElementById('demoAlert').classList.remove('hidden');
         renderAll();
         return;
       }
       try {
-        const [pRes, dRes, mRes, bpRes, brRes] = await Promise.all([
+        const [pRes, dRes, mRes, brRes, vRes, fRes, yRes] = await Promise.all([
           sb.from('joan_profile').select('*').eq('id', 1).single(),
           sb.from('joan_daily_logs').select('*').order('log_date', { ascending: true }),
-          sb.from('joan_meals').select('*').eq('log_date', state.today).order('id', { ascending: true }),
-          sb.from('baby_profile').select('*').eq('id', 1).single(),
-          sb.from('baby_records').select('*').order('record_date', { ascending: true })
+          sb.from('joan_meals').select('*').order('id', { ascending: true }),
+          sb.from('baby_records').select('*').order('record_date', { ascending: true }),
+          sb.from('baby_vaccines').select('*').order('id', { ascending: true }),
+          sb.from('joan_finance').select('*').order('tx_date', { ascending: false }).order('id', { ascending: false }),
+          sb.from('joan_yarn').select('*').order('rec_date', { ascending: false }).order('id', { ascending: false })
         ]);
         if (pRes.data) state.profile = pRes.data;
         if (dRes.data) state.dailyLogs = dRes.data;
-        if (mRes.data) state.todayMeals = mRes.data;
-        if (bpRes.data) state.babyProfile = bpRes.data;
+        if (mRes.data) state.allMeals = mRes.data;
         if (brRes.data) state.babyRecords = brRes.data;
+        if (vRes.data) state.vaccines = vRes.data;
+        if (fRes.data) state.finance = fRes.data;
+        if (yRes.data) state.yarn = yRes.data;
       } catch (err) {
         console.error(err);
-        showToast('讀取資料失敗，請檢查金鑰');
+        showToast('讀取資料失敗，請確認金鑰與 SQL');
       }
       renderAll();
     }
@@ -708,11 +921,21 @@
       const p = state.profile;
       const todayLog = getTodayLog();
       const latestW = getLatestWeightLog();
-      const age = calcBabyAge(state.babyProfile.birthday);
+      const age = calcBabyAge();
 
       // 總覽 Banner
       document.getElementById('todayLabel').textContent = formatDateTW(state.today);
-      document.getElementById('homeBabyAge').textContent = `${state.babyProfile.name} 🌰 今天 ${age.text}`;
+      document.getElementById('homeBabyAge').textContent = `${BABY_NAME} 🌰 今天 ${age.text}（生日 ${BABY_BIRTHDAY}）`;
+
+      // 首頁疫苗提醒
+      const nextVax = state.vaccines.find(v => !v.is_done);
+      const vaxAlert = document.getElementById('homeVaccineAlert');
+      if (nextVax) {
+        vaxAlert.classList.remove('hidden');
+        document.getElementById('homeVaccineText').textContent = `💉 待接種提醒：${nextVax.title}（${nextVax.due_label}）`;
+      } else {
+        vaxAlert.classList.add('hidden');
+      }
 
       // 飲食進度
       const kcalUsed = Number(todayLog.total_kcal || 0);
@@ -732,7 +955,14 @@
       else if (kcalUsed === 0) tip = '💡 早安！還沒紀錄今天的第一餐，先喝杯水再開啟元氣滿滿的一天。';
       document.getElementById('homeDietTip').textContent = tip;
 
-      // 喝水與活動
+      // Apple Watch 與喝水
+      const hasActivity = (todayLog.steps > 0 || todayLog.exercise_kcal > 0);
+      const watchText = hasActivity
+        ? `⌚ Apple Watch 已同步（${Number(todayLog.steps || 0).toLocaleString()} 步 · 消耗 ${todayLog.exercise_kcal || 0} kcal）`
+        : '⌚ Apple Watch 今日尚無資料（等待自動同步或手動填寫）';
+      document.getElementById('homeWatchBadge').textContent = watchText;
+      document.getElementById('healthWatchBadge').textContent = watchText;
+
       const water = Number(todayLog.water_ml || 0);
       const waterPct = Math.min(100, Math.round((water / p.water_goal) * 100));
       document.getElementById('homeWaterText').textContent = `${water} / ${p.water_goal} ml`;
@@ -742,15 +972,10 @@
 
       // 體重摘要
       const lost = Math.round((p.start_weight - latestW.weight) * 10) / 10;
-      const shortDiff = Math.max(0, Math.round((latestW.weight - p.short_goal_weight) * 10) / 10);
       const toFinal = Math.max(0, Math.round((latestW.weight - p.final_goal_weight) * 10) / 10);
-
       document.getElementById('homeWeight').textContent = `${latestW.weight} kg`;
-      document.getElementById('homeWeightDiff').textContent = `${formatDateTW(latestW.log_date)} · 已減 ${lost} kg`;
-      document.getElementById('homeShortDiff').textContent = `差 ${shortDiff} kg`;
-      document.getElementById('homeShortDays').textContent = `剩 ${daysUntil(p.short_goal_date)} 天`;
+      document.getElementById('homeWeightDiff').textContent = `已減 ${lost} kg`;
 
-      // 健康頁
       document.getElementById('hStartW').textContent = `${p.start_weight} kg`;
       document.getElementById('hLatestW').textContent = `${latestW.weight} kg`;
       document.getElementById('hLostW').textContent = `${lost} kg`;
@@ -762,8 +987,7 @@
         { label: `最終 ${p.final_goal_weight} kg`, target: p.final_goal_weight, date: p.final_goal_date }
       ];
       document.getElementById('goalBars').innerHTML = goals.map(g => {
-        const totalNeed = p.start_weight - g.target;
-        const pct = Math.max(0, Math.min(100, Math.round(((p.start_weight - latestW.weight) / totalNeed) * 100)));
+        const pct = Math.max(0, Math.min(100, Math.round(((p.start_weight - latestW.weight) / (p.start_weight - g.target)) * 100)));
         const diff = Math.max(0, Math.round((latestW.weight - g.target) * 10) / 10);
         return `
           <div class="progress-wrap">
@@ -776,10 +1000,11 @@
           </div>`;
       }).join('');
 
-      // 飲食明細
+      // 今日餐點
+      const todayMeals = state.allMeals.filter(m => m.log_date === state.today);
       document.getElementById('todayMealSummary').textContent = `${kcalUsed} kcal / ${proUsed} g`;
-      document.getElementById('mealList').innerHTML = state.todayMeals.length
-        ? state.todayMeals.map(m => `
+      document.getElementById('mealList').innerHTML = todayMeals.length
+        ? todayMeals.map(m => `
             <div class="list-item">
               <div>
                 <div class="list-main">[${m.meal_type}] ${m.content}</div>
@@ -789,60 +1014,154 @@
             </div>`).join('')
         : '<div class="list-sub">今天還沒有餐點紀錄</div>';
 
-      // 歷史每日紀錄
+      // 歷史每日紀錄（點擊開彈窗）
       document.getElementById('inputSteps').value = todayLog.steps || '';
       document.getElementById('inputExercise').value = todayLog.exercise_kcal || '';
       document.getElementById('inputNote').value = todayLog.note || '';
       const sortedLogs = [...state.dailyLogs].sort((a, b) => b.log_date.localeCompare(a.log_date));
-      document.getElementById('historyList').innerHTML = sortedLogs.slice(0, 30).map(l => `
-        <div class="list-item">
-          <div>
-            <div class="list-main">${formatDateTW(l.log_date)} ${l.weight ? `· ${l.weight} kg` : ''}</div>
-            <div class="list-sub">熱量 ${l.total_kcal || 0} kcal · 蛋白 ${l.total_protein || 0} g · 水 ${l.water_ml || 0} ml · ${l.steps || 0} 步 ${l.note ? `(${l.note})` : ''}</div>
-          </div>
-        </div>`).join('');
+      document.getElementById('historyList').innerHTML = sortedLogs.map(l => {
+        const mealCount = state.allMeals.filter(m => m.log_date === l.log_date).length;
+        return `
+          <div class="list-item clickable" onclick="openDayModal('${l.log_date}')">
+            <div>
+              <div class="list-main">${formatDateTW(l.log_date)} ${l.weight ? `· ${l.weight} kg` : ''}</div>
+              <div class="list-sub">熱量 ${l.total_kcal || 0} kcal · 蛋白 ${l.total_protein || 0} g · 水 ${l.water_ml || 0} ml · ${l.steps || 0} 步 ${l.note ? `(${l.note})` : ''}</div>
+            </div>
+            <span class="tag">${mealCount ? `${mealCount}筆餐點 ›` : '明細 ›'}</span>
+          </div>`;
+      }).join('');
 
-      // 栗子頁
-      document.getElementById('inputBabyBirthday').value = state.babyProfile.birthday;
-      document.getElementById('babyHeaderSub').textContent = `今天 ${age.text} · 生日 ${state.babyProfile.birthday}`;
-      document.getElementById('bRecDate').value = state.today;
+      renderBaby();
+      renderFinance();
+      renderYarn();
+      renderCharts();
+    }
+
+    function renderBaby() {
+      const age = calcBabyAge();
+      document.getElementById('babyHeaderSub').textContent = `今天 ${age.text} · 生日 ${BABY_BIRTHDAY}`;
+
+      const doneCount = state.vaccines.filter(v => v.is_done).length;
+      document.getElementById('vaxProgressText').textContent = `已完成 ${doneCount} / ${state.vaccines.length}`;
+      document.getElementById('vaccineList').innerHTML = state.vaccines.length
+        ? state.vaccines.map(v => `
+            <div class="vaccine-row">
+              <div class="vax-check ${v.is_done ? 'checked' : ''}" onclick="toggleVaccine(${v.id})">${v.is_done ? '✓' : ''}</div>
+              <div style="flex:1;" class="${v.is_done ? 'vax-done-text' : ''}">
+                <div class="list-main">${v.title}</div>
+                <div class="list-sub">${v.due_label}${v.is_done && v.done_date ? ` · ${v.done_date} 已接種` : ''}</div>
+              </div>
+              <button class="del-btn" onclick="deleteVaccine(${v.id})">✕</button>
+            </div>`).join('')
+        : '<div class="list-sub">尚無疫苗紀錄</div>';
 
       const sortedBaby = [...state.babyRecords].sort((a, b) => b.record_date.localeCompare(a.record_date));
       const latestB = sortedBaby[0];
       if (latestB) {
-        const hTxt = latestB.height_cm ? `${latestB.height_cm} cm` : '—';
-        const wTxt = latestB.weight_kg ? `${latestB.weight_kg} kg` : '—';
-        const hdTxt = latestB.head_cm ? `${latestB.head_cm} cm` : '—';
-        document.getElementById('homeBabyH').textContent = hTxt;
-        document.getElementById('homeBabyW').textContent = wTxt;
-        document.getElementById('homeBabyDate').textContent = `最新測量：${latestB.record_date}`;
-        document.getElementById('bLatestH').textContent = hTxt;
-        document.getElementById('bLatestW').textContent = wTxt;
-        document.getElementById('bLatestHead').textContent = hdTxt;
+        document.getElementById('bLatestH').textContent = latestB.height_cm ? `${latestB.height_cm} cm` : '—';
+        document.getElementById('bLatestW').textContent = latestB.weight_kg ? `${latestB.weight_kg} kg` : '—';
+        document.getElementById('bLatestHead').textContent = latestB.head_cm ? `${latestB.head_cm} cm` : '—';
         document.getElementById('bShoeTip').textContent = latestB.foot_cm
           ? `實測腳長 ${latestB.foot_cm} cm → 建議選購鞋內長約 ${(Number(latestB.foot_cm) + 0.8).toFixed(1)} cm`
           : '建議鞋長：測量時填腳長就會自動推估';
       }
-
       document.getElementById('babyHistoryList').innerHTML = sortedBaby.length
-        ? sortedBaby.map(r => {
-            const recAge = calcBabyAge(state.babyProfile.birthday, r.record_date).text;
+        ? sortedBaby.map(r => `
+            <div class="list-item">
+              <div>
+                <div class="list-main">${r.record_date}（${calcBabyAge(r.record_date).text}）</div>
+                <div class="list-sub">體重 ${r.weight_kg || '—'} kg · 身高 ${r.height_cm || '—'} cm ${r.head_cm ? `· 頭圍 ${r.head_cm} cm` : ''}</div>
+              </div>
+              <button class="del-btn" onclick="deleteBabyRecord(${r.id})">✕</button>
+            </div>`).join('')
+        : '<div class="list-sub">尚無測量紀錄</div>';
+    }
+
+    function renderFinance() {
+      const m = document.getElementById('finMonthFilter').value || state.today.slice(0, 7);
+      const list = state.finance.filter(f => f.tx_date && f.tx_date.startsWith(m));
+      const exp = list.filter(f => f.tx_type === 'expense').reduce((s, f) => s + Number(f.amount || 0), 0);
+      const inc = list.filter(f => f.tx_type === 'income').reduce((s, f) => s + Number(f.amount || 0), 0);
+      const bal = inc - exp;
+
+      document.getElementById('finExp').textContent = `$${exp.toLocaleString()}`;
+      document.getElementById('finInc').textContent = `$${inc.toLocaleString()}`;
+      document.getElementById('finBal').textContent = `$${bal.toLocaleString()}`;
+      document.getElementById('finCount').textContent = `${list.length} 筆`;
+
+      // 首頁同步更新當月記帳
+      const curM = state.today.slice(0, 7);
+      const curList = state.finance.filter(f => f.tx_date && f.tx_date.startsWith(curM));
+      const curExp = curList.filter(f => f.tx_type === 'expense').reduce((s, f) => s + Number(f.amount || 0), 0);
+      const curInc = curList.filter(f => f.tx_type === 'income').reduce((s, f) => s + Number(f.amount || 0), 0);
+      document.getElementById('homeMonthExp').textContent = `$${curExp.toLocaleString()}`;
+      document.getElementById('homeMonthBal').textContent = `$${(curInc - curExp).toLocaleString()}`;
+
+      document.getElementById('finList').innerHTML = list.length
+        ? list.map(f => `
+            <div class="list-item">
+              <div>
+                <div class="list-main">${f.title} <span class="tag">${f.category}</span></div>
+                <div class="list-sub">${f.tx_date}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <strong style="color:${f.tx_type === 'income' ? 'var(--success)' : 'var(--danger)'};">
+                  ${f.tx_type === 'income' ? '+' : '-'}$${Number(f.amount).toLocaleString()}
+                </strong>
+                <button class="del-btn" onclick="deleteFinance(${f.id})">✕</button>
+              </div>
+            </div>`).join('')
+        : '<div class="list-sub">這個月還沒有記帳紀錄</div>';
+    }
+
+    function renderYarn() {
+      const incList = state.yarn.filter(y => y.rec_type === 'income');
+      const costList = state.yarn.filter(y => y.rec_type === 'cost');
+      const totalInc = incList.reduce((s, y) => s + Number(y.amount || 0), 0);
+      const totalCost = costList.reduce((s, y) => s + Number(y.amount || 0), 0);
+      const net = totalInc - totalCost;
+
+      const curM = state.today.slice(0, 7);
+      const mInc = incList.filter(y => y.rec_date?.startsWith(curM)).reduce((s, y) => s + Number(y.amount || 0), 0);
+      const mCost = costList.filter(y => y.rec_date?.startsWith(curM)).reduce((s, y) => s + Number(y.amount || 0), 0);
+      const mNet = mInc - mCost;
+
+      const netStr = `${net >= 0 ? '+' : '-'}$${Math.abs(net).toLocaleString()}`;
+      document.getElementById('yarnNetProfit').textContent = netStr;
+      document.getElementById('yarnMonthNote').textContent = `本月淨賺 ${mNet >= 0 ? '+' : '-'}$${Math.abs(mNet).toLocaleString()}（本月收入 $${mInc.toLocaleString()} / 成本 $${mCost.toLocaleString()}）`;
+      document.getElementById('yarnTotalInc').textContent = `$${totalInc.toLocaleString()}`;
+      document.getElementById('yarnIncCount').textContent = `${incList.length} 筆作品`;
+      document.getElementById('yarnTotalCost').textContent = `$${totalCost.toLocaleString()}`;
+      document.getElementById('yarnCostCount').textContent = `${costList.length} 筆採購`;
+
+      document.getElementById('homeYarnProfit').textContent = netStr;
+      const pending = incList.filter(y => y.status === '待製作' || y.status === '製作中').length;
+      document.getElementById('homeYarnSub').textContent = pending ? `尚有 ${pending} 件製作中 ›` : `累計 ${incList.length} 筆作品 ›`;
+
+      document.getElementById('yarnList').innerHTML = state.yarn.length
+        ? state.yarn.map(y => {
+            const isInc = y.rec_type === 'income';
+            const tagCls = (y.status === '已完成' || y.status === '已出貨') ? 'done' : (y.status === '材料支出' ? 'warn' : '');
             return `
               <div class="list-item">
                 <div>
-                  <div class="list-main">${r.record_date}（${recAge}）</div>
-                  <div class="list-sub">體重 ${r.weight_kg || '—'} kg · 身高 ${r.height_cm || '—'} cm ${r.head_cm ? `· 頭圍 ${r.head_cm} cm` : ''}</div>
+                  <div class="list-main">${isInc ? '🧶' : '📦'} ${y.title}</div>
+                  <div class="list-sub" style="margin-top:3px;">
+                    ${y.rec_date} · <span class="tag ${tagCls}" onclick="cycleYarnStatus(${y.id})">${y.status}</span>
+                  </div>
                 </div>
-                <button class="del-btn" onclick="deleteBabyRecord(${r.id})">✕</button>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong style="color:${isInc ? 'var(--success)' : 'var(--danger)'};">
+                    ${isInc ? '+' : '-'}$${Number(y.amount).toLocaleString()}
+                  </strong>
+                  <button class="del-btn" onclick="deleteYarn(${y.id})">✕</button>
+                </div>
               </div>`;
           }).join('')
-        : '<div class="list-sub">尚無測量紀錄</div>';
-
-      renderCharts();
+        : '<div class="list-sub">還沒有毛線紀錄，快記下第一筆手作訂單或線材成本吧！</div>';
     }
 
     function renderCharts() {
-      // 1. 久安體重趨勢圖（暖灰褐主線 + 灰粉半透明填滿）
       const wLogs = state.dailyLogs.filter(l => l.weight != null).sort((a, b) => a.log_date.localeCompare(b.log_date));
       const wCtx = document.getElementById('weightChart').getContext('2d');
       if (weightChartInst) weightChartInst.destroy();
@@ -853,10 +1172,10 @@
           datasets: [{
             label: '體重 (kg)',
             data: wLogs.map(l => l.weight),
-            borderColor: '#82716E',
-            backgroundColor: 'rgba(232, 207, 206, 0.45)',
-            pointBackgroundColor: '#C9B6B0',
-            pointBorderColor: '#82716E',
+            borderColor: '#D98FA0',
+            backgroundColor: 'rgba(242, 194, 204, 0.4)',
+            pointBackgroundColor: '#FFFFFF',
+            pointBorderColor: '#D98FA0',
             fill: true,
             tension: 0.3,
             pointRadius: 3.5
@@ -865,21 +1184,19 @@
         options: {
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#82716E' }, grid: { color: '#F4E9E5' } },
-            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#82716E' }, grid: { color: '#F4E9E5' } }
+            x: { ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
+            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } }
           }
         }
       });
 
-      // 2. 栗子體重曲線圖 (WHO 12-36個月參考線)
       const months = [12, 18, 24, 30, 36];
       const p3 = [7.7, 8.8, 9.7, 10.5, 11.3];
       const p50 = [9.6, 10.9, 12.2, 13.3, 14.3];
       const p97 = [11.8, 13.5, 15.3, 16.9, 18.3];
-
       const babyPts = state.babyRecords
         .filter(r => r.weight_kg != null)
-        .map(r => ({ x: calcBabyAge(state.babyProfile.birthday, r.record_date).totalMonths, y: Number(r.weight_kg) }));
+        .map(r => ({ x: calcBabyAge(r.record_date).totalMonths, y: Number(r.weight_kg) }));
 
       const bCtx = document.getElementById('babyChart').getContext('2d');
       if (babyChartInst) babyChartInst.destroy();
@@ -887,29 +1204,30 @@
         type: 'line',
         data: {
           datasets: [
-            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#C9B6B0', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#E8CFCE', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P3', data: months.map((m, i) => ({ x: m, y: p3[i] })), borderColor: '#DFD2CE', borderDash: [4, 4], pointRadius: 0 },
-            { label: state.babyProfile.name, data: babyPts, borderColor: '#82716E', backgroundColor: '#E8CFCE', pointBorderColor: '#82716E', pointRadius: 5.5, showLine: true }
+            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E5B8C3', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#F2C2CC', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P3', data: months.map((m, i) => ({ x: m, y: p3[i] })), borderColor: '#F5DAE0', borderDash: [4, 4], pointRadius: 0 },
+            { label: BABY_NAME, data: babyPts, borderColor: '#D98FA0', backgroundColor: '#F2C2CC', pointBorderColor: '#5C4549', pointRadius: 5.5, showLine: true }
           ]
         },
         options: {
-          plugins: { legend: { labels: { color: '#82716E' } } },
+          plugins: { legend: { labels: { color: '#8E7177' } } },
           scales: {
-            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#82716E' }, ticks: { color: '#82716E' }, grid: { color: '#F4E9E5' } },
-            y: { min: 7, max: 20, title: { display: true, text: 'kg', color: '#82716E' }, ticks: { color: '#82716E' }, grid: { color: '#F4E9E5' } }
+            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#8E7177' }, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
+            y: { min: 7, max: 20, title: { display: true, text: 'kg', color: '#8E7177' }, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } }
           }
         }
       });
     }
 
-    // ================= 互動與寫入 =================
+    // ================= 互動與 Modal =================
     function switchTab(tab, sub) {
-      ['home', 'health', 'baby'].forEach(t => {
+      ['home', 'health', 'baby', 'finance', 'yarn'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         document.querySelector(`.nav-item[data-tab="${t}"]`).classList.toggle('active', t === tab);
       });
       if (tab === 'health' && sub) switchHealthSub(sub);
+      if (tab === 'health' || tab === 'baby') setTimeout(renderCharts, 50);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -918,13 +1236,44 @@
         document.getElementById(`health-${s}`).classList.toggle('hidden', s !== sub);
         document.querySelector(`.pill-tab[data-sub="${s}"]`).classList.toggle('active', s === sub);
       });
+      if (sub === 'overview') setTimeout(renderCharts, 50);
     }
 
+    function openDayModal(dateStr) {
+      const log = state.dailyLogs.find(l => l.log_date === dateStr) || {};
+      const meals = state.allMeals.filter(m => m.log_date === dateStr);
+      document.getElementById('modalDateTitle').textContent = `🍽️ ${formatDateTW(dateStr)} 飲食明細`;
+      document.getElementById('modalDaySummary').textContent =
+        `總熱量 ${log.total_kcal || 0} kcal · 蛋白質 ${log.total_protein || 0} g · 喝水 ${log.water_ml || 0} ml · ${log.steps || 0} 步` +
+        (log.note ? ` · 備註：${log.note}` : '');
+      document.getElementById('modalMealsBody').innerHTML = meals.length
+        ? meals.map(m => `
+            <div class="list-item">
+              <div>
+                <div class="list-main"><span class="tag" style="margin-right:6px;">${m.meal_type}</span>${m.content}</div>
+                <div class="list-sub" style="margin-top:3px;">${m.kcal} kcal · 蛋白質 ${m.protein} g</div>
+              </div>
+            </div>`).join('')
+        : '<div class="tip-box">這一天沒有紀錄個別餐點細項（可能是放縱日或僅紀錄總數）。</div>';
+      document.getElementById('dayModal').classList.remove('hidden');
+    }
+
+    function closeDayModal() {
+      document.getElementById('dayModal').classList.add('hidden');
+    }
+
+    function onYarnTypeChange() {
+      const t = document.getElementById('yarnType').value;
+      const sel = document.getElementById('yarnStatus');
+      sel.innerHTML = t === 'cost'
+        ? '<option value="材料支出">材料支出</option>'
+        : '<option value="待製作">待製作</option><option value="製作中">製作中</option><option value="已出貨">已出貨</option><option value="已完成" selected>已完成</option>';
+    }
+
+    // ================= 資料寫入 =================
     async function upsertTodayLog(patch) {
       const log = Object.assign(getTodayLog(), patch);
-      if (!isDemo) {
-        await sb.from('joan_daily_logs').upsert(log, { onConflict: 'log_date' });
-      }
+      if (!isDemo) await sb.from('joan_daily_logs').upsert(log, { onConflict: 'log_date' });
       renderAll();
     }
 
@@ -951,8 +1300,9 @@
     }
 
     async function syncTodayMealTotals() {
-      const total_kcal = state.todayMeals.reduce((s, m) => s + Number(m.kcal || 0), 0);
-      const total_protein = Math.round(state.todayMeals.reduce((s, m) => s + Number(m.protein || 0), 0) * 10) / 10;
+      const todayMeals = state.allMeals.filter(m => m.log_date === state.today);
+      const total_kcal = todayMeals.reduce((s, m) => s + Number(m.kcal || 0), 0);
+      const total_protein = Math.round(todayMeals.reduce((s, m) => s + Number(m.protein || 0), 0) * 10) / 10;
       await upsertTodayLog({ total_kcal, total_protein });
     }
 
@@ -966,31 +1316,53 @@
       const newMeal = { log_date: state.today, meal_type, content, kcal, protein };
       if (!isDemo) {
         const { data } = await sb.from('joan_meals').insert(newMeal).select().single();
-        if (data) state.todayMeals.push(data);
+        if (data) state.allMeals.push(data);
       } else {
-        state.todayMeals.push({ ...newMeal, id: Date.now() });
+        state.allMeals.push({ ...newMeal, id: Date.now() });
       }
-      document.getElementById('mealContent').value = '';
-      document.getElementById('mealKcal').value = '';
-      document.getElementById('mealProtein').value = '';
+      ['mealContent', 'mealKcal', 'mealProtein'].forEach(id => document.getElementById(id).value = '');
       await syncTodayMealTotals();
       showToast('已新增餐點');
     }
 
     async function deleteMeal(id) {
       if (!isDemo) await sb.from('joan_meals').delete().eq('id', id);
-      state.todayMeals = state.todayMeals.filter(m => m.id !== id);
+      state.allMeals = state.allMeals.filter(m => m.id !== id);
       await syncTodayMealTotals();
       showToast('已刪除餐點');
     }
 
-    async function saveBabyBirthday() {
-      const birthday = document.getElementById('inputBabyBirthday').value;
-      if (!birthday) return;
-      state.babyProfile.birthday = birthday;
-      if (!isDemo) await sb.from('baby_profile').update({ birthday }).eq('id', 1);
+    async function toggleVaccine(id) {
+      const v = state.vaccines.find(x => x.id === id);
+      if (!v) return;
+      v.is_done = !v.is_done;
+      v.done_date = v.is_done ? state.today : null;
+      if (!isDemo) await sb.from('baby_vaccines').update({ is_done: v.is_done, done_date: v.done_date }).eq('id', id);
       renderAll();
-      showToast('已更新生日');
+      showToast(v.is_done ? '已標記接種完成 💉' : '已取消勾選');
+    }
+
+    async function addVaccine() {
+      const title = document.getElementById('vaxTitle').value.trim();
+      const due_label = document.getElementById('vaxDueLabel').value.trim() || '待排程';
+      if (!title) return showToast('請輸入疫苗名稱');
+      const rec = { title, due_label, is_done: false };
+      if (!isDemo) {
+        const { data } = await sb.from('baby_vaccines').insert(rec).select().single();
+        if (data) state.vaccines.push(data);
+      } else {
+        state.vaccines.push({ ...rec, id: Date.now() });
+      }
+      document.getElementById('vaxTitle').value = '';
+      document.getElementById('vaxDueLabel').value = '';
+      renderAll();
+      showToast('已新增疫苗提醒');
+    }
+
+    async function deleteVaccine(id) {
+      if (!isDemo) await sb.from('baby_vaccines').delete().eq('id', id);
+      state.vaccines = state.vaccines.filter(v => v.id !== id);
+      renderAll();
     }
 
     async function addBabyRecord() {
@@ -1017,7 +1389,70 @@
       if (!isDemo) await sb.from('baby_records').delete().eq('id', id);
       state.babyRecords = state.babyRecords.filter(r => r.id !== id);
       renderAll();
-      showToast('已刪除紀錄');
+    }
+
+    async function addFinance() {
+      const tx_type = document.getElementById('finType').value;
+      const category = document.getElementById('finCategory').value;
+      const tx_date = document.getElementById('finDate').value || state.today;
+      const title = document.getElementById('finTitle').value.trim();
+      const amount = parseInt(document.getElementById('finAmount').value || 0, 10);
+      if (!title || !amount) return showToast('請輸入項目名稱與金額');
+
+      const rec = { tx_date, tx_type, category, title, amount };
+      if (!isDemo) {
+        const { data } = await sb.from('joan_finance').insert(rec).select().single();
+        if (data) state.finance.unshift(data);
+      } else {
+        state.finance.unshift({ ...rec, id: Date.now() });
+      }
+      document.getElementById('finTitle').value = '';
+      document.getElementById('finAmount').value = '';
+      renderFinance();
+      showToast('已記帳');
+    }
+
+    async function deleteFinance(id) {
+      if (!isDemo) await sb.from('joan_finance').delete().eq('id', id);
+      state.finance = state.finance.filter(f => f.id !== id);
+      renderFinance();
+    }
+
+    async function addYarn() {
+      const rec_type = document.getElementById('yarnType').value;
+      const status = document.getElementById('yarnStatus').value;
+      const rec_date = document.getElementById('yarnDate').value || state.today;
+      const title = document.getElementById('yarnTitle').value.trim();
+      const amount = parseInt(document.getElementById('yarnAmount').value || 0, 10);
+      if (!title || !amount) return showToast('請輸入品項與金額');
+
+      const rec = { rec_date, rec_type, title, amount, status };
+      if (!isDemo) {
+        const { data } = await sb.from('joan_yarn').insert(rec).select().single();
+        if (data) state.yarn.unshift(data);
+      } else {
+        state.yarn.unshift({ ...rec, id: Date.now() });
+      }
+      document.getElementById('yarnTitle').value = '';
+      document.getElementById('yarnAmount').value = '';
+      renderYarn();
+      showToast('已新增毛線紀錄 🧶');
+    }
+
+    async function cycleYarnStatus(id) {
+      const y = state.yarn.find(x => x.id === id);
+      if (!y || y.rec_type === 'cost') return;
+      const order = ['待製作', '製作中', '已出貨', '已完成'];
+      y.status = order[(order.indexOf(y.status) + 1) % order.length];
+      if (!isDemo) await sb.from('joan_yarn').update({ status: y.status }).eq('id', id);
+      renderYarn();
+      showToast(`狀態已改為「${y.status}」`);
+    }
+
+    async function deleteYarn(id) {
+      if (!isDemo) await sb.from('joan_yarn').delete().eq('id', id);
+      state.yarn = state.yarn.filter(y => y.id !== id);
+      renderYarn();
     }
 
     loadAllData();
