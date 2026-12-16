@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <meta name="theme-color" content="#FCF7F8" />
+  <meta name="theme-color" content="#FDF4F6" />
 
   <!-- ==================== ⚙️ Supabase 連線設定（已填入正確網址與金鑰） ==================== -->
   <script>
@@ -22,19 +22,18 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      /* 顏色：柔和霧粉色系（和 LINE 機器人卡片同一套） */
-      --bg: #FCF7F8;
+      --bg: #FDF4F6;
       --card: #FFFFFF;
-      --soft: #F8EDF0;
-      --primary: #EFD3DA;
-      --accent: #C2909C;
-      --text: #5E4950;
-      --muted: #9A848B;
-      --border: #F3E4E8;
-      --danger: #C98585;
+      --soft: #FCEBF0;
+      --primary: #F2C2CC;
+      --accent: #D98FA0;
+      --text: #5C4549;
+      --muted: #8E7177;
+      --border: #F4DCE2;
+      --danger: #D1606E;
       --success: #5D9C79;
       --radius: 20px;
-      --shadow: 0 4px 16px rgba(170, 130, 140, 0.08);
+      --shadow: 0 4px 16px rgba(217, 143, 160, 0.09);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -50,8 +49,8 @@
     header h1 { margin: 0; font-size: 16px; letter-spacing: 1.5px; font-weight: 700; }
     .container { max-width: 520px; margin: 0 auto; padding: 16px; }
     .banner {
-      background: linear-gradient(135deg, #F3DEE4 0%, #F8EDF0 100%);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #ECD2D9;
+      background: linear-gradient(135deg, #F5C9D3 0%, #FCEBF0 100%);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #F0BDC8;
     }
     .banner .sub { font-size: 12px; color: var(--muted); letter-spacing: 1px; font-weight: 600; }
     .banner .date { font-size: 26px; font-weight: 700; margin: 4px 0; }
@@ -59,7 +58,7 @@
 
     .watch-pill {
       display: flex; align-items: center; gap: 6px;
-      background: #F7EAEE; color: var(--text); border: 1px solid #EED6DC;
+      background: #F8DCE3; color: var(--text); border: 1px solid #F0C4CF;
       border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 600;
       width: 100%; margin-bottom: 14px;
     }
@@ -67,14 +66,14 @@
       background: var(--card); border-radius: var(--radius); padding: 18px;
       margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-    .card-pink { background: linear-gradient(135deg, #F2DCE2 0%, #F9EDF0 100%); border: 1px solid #EBD3DA; }
+    .card-pink { background: linear-gradient(135deg, #F4C5D0 0%, #F9DCE3 100%); border: 1px solid #ECB5C2; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .card-title { font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 6px; }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F6EBEE; }
+    .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F7E0E6; }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .stat-value { font-size: 20px; font-weight: 700; margin: 2px 0; }
     .stat-sub { font-size: 11px; color: var(--muted); }
@@ -104,6 +103,8 @@
     }
     .pill-tab.active { background: var(--primary); color: var(--text); border-color: var(--primary); }
 
+    .trend-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .trend-metrics .pill-tab { padding: 7px 4px; }
     .seg-toggle { display: flex; background: var(--soft); border-radius: 99px; padding: 4px; margin-bottom: 12px; }
     .seg-btn {
       flex: 1; border: none; background: transparent; color: var(--muted);
@@ -139,7 +140,7 @@
       border-radius: 99px; background: var(--soft); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
     }
     .tag.done { background: #E9F5EE; color: #447D5D; border-color: #C9E6D5; }
-    .tag.warn { background: #FBF1F3; color: #B97C86; border-color: #F2DCE2; }
+    .tag.warn { background: #FDECEF; color: #C75668; border-color: #F6C8D1; }
 
     /* 行事曆樣式 */
     .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
@@ -236,34 +237,6 @@
       font-size: 13px; z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .toast.show { opacity: 1; }
-
-    /* ===== 電腦版版面（螢幕寬度 900px 以上才會套用，手機不受影響）===== */
-    @media (min-width: 900px) {
-      body { padding-left: 220px; }
-      body > header { display: none; }
-      .bottom-nav {
-        top: 0; bottom: 0; right: auto; width: 220px;
-        flex-direction: column; justify-content: flex-start; gap: 6px;
-        padding: 28px 16px; border-top: none; border-right: 1px solid var(--border);
-      }
-      .bottom-nav::before {
-        content: '安日 JOAN DAYS'; display: block; font-size: 18px; font-weight: 800;
-        letter-spacing: 1px; color: var(--accent); padding: 0 12px 22px;
-      }
-      .nav-item {
-        flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%;
-        font-size: 15px; padding: 11px 14px;
-      }
-      .nav-item:hover { background: var(--soft); }
-      .container { max-width: 1120px; padding: 28px 32px 48px; }
-      /* 卡片排成左右兩欄，像瀑布一樣往下排，不會留空洞 */
-      main > section:not(.hidden) { column-count: 2; column-gap: 20px; }
-      main > section > * { break-inside: avoid; column-span: all; }
-      main > section > .card { column-span: none; display: inline-block; width: 100%; margin-bottom: 20px; }
-      .modal-backdrop { align-items: center; padding-left: 220px; }
-      .modal-sheet { border-radius: 24px; max-width: 560px; }
-      .toast { left: calc(50% + 110px); }
-    }
   </style>
 </head>
 <body>
@@ -323,7 +296,6 @@
           <h2 class="card-title">💧 喝水與運動</h2>
           <button class="link-btn" onclick="switchTab('health', 'daily')">詳細 ›</button>
         </div>
-        <div class="watch-pill" id="homeWatchBadge">⌚ Apple Watch 步數待同步</div>
         <div class="progress-wrap">
           <div class="progress-top">
             <span>喝水</span>
@@ -342,7 +314,7 @@
             <div class="stat-sub">目標 8,000 步</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">真正運動消耗</div>
+            <div class="stat-label">運動消耗</div>
             <div class="stat-value" id="homeExercise">0 kcal</div>
             <div class="stat-sub" id="homeWorkoutSub">今日尚無體能訓練</div>
           </div>
@@ -473,6 +445,7 @@
         <button class="pill-tab active" data-sub="overview" onclick="switchHealthSub('overview')">總覽</button>
         <button class="pill-tab" data-sub="meals" onclick="switchHealthSub('meals')">飲食紀錄</button>
         <button class="pill-tab" data-sub="daily" onclick="switchHealthSub('daily')">每日紀錄</button>
+        <button class="pill-tab" data-sub="trend" onclick="switchHealthSub('trend')">曲線分析</button>
       </div>
 
       <!-- 健康子頁 1：總覽與體重 -->
@@ -530,12 +503,10 @@
 
       <!-- 健康子頁 3：每日紀錄（真正運動＋網銀式歷史篩選） -->
       <div id="health-daily" class="hidden">
-        <div class="watch-pill" id="healthWatchBadge">⌚ Apple Watch 步數同步狀態</div>
-
         <!-- 今日體能訓練（只記真正運動） -->
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">🏃 今日體能訓練（真正運動）</h3>
+            <h3 class="card-title">🏃 今日體能訓練</h3>
             <span class="list-sub" id="todayWorkoutSum">0 分鐘 · 0 kcal</span>
           </div>
           <div class="form-row">
@@ -567,6 +538,27 @@
           <button class="btn btn-outline" style="width:100%;" onclick="saveDailyActivity()">更新今日步數與備註</button>
         </div>
 
+        <!-- 補登喝水與步數 -->
+        <div class="card" id="backfillCard">
+          <h3 class="card-title" style="margin-bottom:10px;">📝 補登喝水與步數</h3>
+          <div class="pill-tabs" style="margin-bottom:10px;">
+            <button class="pill-tab" data-bfday="0" onclick="setBackfillDay(0)">今天</button>
+            <button class="pill-tab active" data-bfday="1" onclick="setBackfillDay(1)">昨天</button>
+            <button class="pill-tab" data-bfday="2" onclick="setBackfillDay(2)">前天</button>
+          </div>
+          <div class="form-row"><input type="date" id="bfDate" aria-label="補登日期" onchange="loadBackfill()" /></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <label class="stat-label">喝水總量 (ml)
+              <input type="number" inputmode="numeric" min="0" id="bfWater" placeholder="例：2000" style="margin-top:4px;" />
+            </label>
+            <label class="stat-label">總步數
+              <input type="number" inputmode="numeric" min="0" id="bfSteps" placeholder="例：8000" style="margin-top:4px;" />
+            </label>
+          </div>
+          <div class="list-sub" id="bfHint" style="margin-bottom:10px;"></div>
+          <button class="btn" id="bfSave" style="width:100%;" onclick="saveBackfill()">儲存補登</button>
+        </div>
+
         <!-- 網銀式日期區間篩選歷史紀錄 -->
         <div class="card">
           <div class="card-header">
@@ -585,6 +577,35 @@
             <input type="date" id="histEnd" onchange="onCustomHistoryRange()" style="font-size:13px; padding:8px;" />
           </div>
           <div id="historyList"></div>
+        </div>
+      </div>
+
+      <!-- 健康子頁 4：曲線分析（每日／每週／每月） -->
+      <div id="health-trend" class="hidden">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">📈 健康曲線分析</h3>
+          <div class="seg-toggle">
+            <button class="seg-btn active" data-tperiod="day" onclick="setTrendPeriod('day')">每日</button>
+            <button class="seg-btn" data-tperiod="week" onclick="setTrendPeriod('week')">每週</button>
+            <button class="seg-btn" data-tperiod="month" onclick="setTrendPeriod('month')">每月</button>
+          </div>
+          <div class="trend-metrics">
+            <button class="pill-tab active" data-tmetric="weight" onclick="setTrendMetric('weight')">體重</button>
+            <button class="pill-tab" data-tmetric="kcal" onclick="setTrendMetric('kcal')">熱量</button>
+            <button class="pill-tab" data-tmetric="protein" onclick="setTrendMetric('protein')">蛋白質</button>
+            <button class="pill-tab" data-tmetric="water" onclick="setTrendMetric('water')">喝水</button>
+            <button class="pill-tab" data-tmetric="steps" onclick="setTrendMetric('steps')">步數</button>
+            <button class="pill-tab" data-tmetric="exercise" onclick="setTrendMetric('exercise')">運動消耗</button>
+          </div>
+          <div class="list-sub" id="trendSubtitle" style="margin-bottom:8px;"></div>
+          <div id="trendChartBox" style="position:relative; height:240px;"><canvas id="trendChart" role="img" aria-label="健康曲線圖"></canvas></div>
+          <div class="list-sub hidden" id="trendEmpty" style="padding:40px 0; text-align:center;">這段期間還沒有紀錄</div>
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="stat-box"><div class="stat-label">平均</div><div class="stat-value" style="font-size:17px;" id="trendAvg">—</div></div>
+            <div class="stat-box"><div class="stat-label">最高</div><div class="stat-value" style="font-size:17px;" id="trendMax">—</div></div>
+            <div class="stat-box"><div class="stat-label">最低</div><div class="stat-value" style="font-size:17px;" id="trendMin">—</div></div>
+          </div>
+          <div class="list-sub" id="trendNote" style="margin-top:10px;"></div>
         </div>
       </div>
     </section>
@@ -778,7 +799,8 @@
         <h3 class="card-title" id="modalDateTitle">當日明細</h3>
         <button class="icon-btn" style="font-size:20px;" onclick="closeDayModal()">✕</button>
       </div>
-      <div class="list-sub" id="modalDaySummary" style="margin-bottom:14px;"></div>
+      <div class="list-sub" id="modalDaySummary" style="margin-bottom:10px;"></div>
+      <button class="btn btn-outline btn-sm" style="margin-bottom:14px;" onclick="backfillFromModal()">📝 補登這天的喝水／步數</button>
 
       <div style="font-size:13px; font-weight:700; margin-bottom:6px;">🏃 體能訓練</div>
       <div id="modalWorkoutsBody" style="margin-bottom:14px;"></div>
@@ -843,6 +865,8 @@
       shifts: [],
       events: [],
       babyChartMode: 'weight',
+      trendPeriod: 'day',
+      trendMetric: 'weight',
       calYear: nowDate.getFullYear(),
       calMonth: nowDate.getMonth(),
       pickerYear: nowDate.getFullYear(),
@@ -855,6 +879,7 @@
 
     let weightChartInst = null;
     let babyChartInst = null;
+    let trendChartInst = null;
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -940,6 +965,7 @@
         showToast('部分資料讀取失敗，請確認已執行最新 SQL');
       }
       renderAll();
+      setBackfillDay(1);
     }
 
     // ================= 總渲染 =================
@@ -1011,12 +1037,6 @@
       const wkKcal = todayWorkouts.reduce((s, w) => s + Number(w.kcal || 0), 0);
       const wkMin = todayWorkouts.reduce((s, w) => s + Number(w.duration_min || 0), 0);
       const dispEx = todayWorkouts.length ? wkKcal : Number(todayLog.exercise_kcal || 0);
-
-      const watchText = (todayLog.steps > 0)
-        ? `⌚ Apple Watch 步數已同步（今日 ${Number(todayLog.steps).toLocaleString()} 步）`
-        : '⌚ Apple Watch 今日步數待同步（或手動填寫）';
-      document.getElementById('homeWatchBadge').textContent = watchText;
-      document.getElementById('healthWatchBadge').textContent = watchText;
 
       const water = Number(todayLog.water_ml || 0);
       document.getElementById('homeWaterText').textContent = `${water} / ${p.water_goal} ml`;
@@ -1478,22 +1498,155 @@
           datasets: [{
             label: '體重 (kg)',
             data: wLogs.map(l => l.weight),
-            borderColor: '#C2909C',
+            borderColor: '#D98FA0',
             backgroundColor: 'rgba(242, 194, 204, 0.4)',
             pointBackgroundColor: '#FFFFFF',
-            pointBorderColor: '#C2909C',
+            pointBorderColor: '#D98FA0',
             fill: true, tension: 0.3, pointRadius: 3.5
           }]
         },
         options: {
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } },
-            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } }
+            x: { ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
+            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } }
           }
         }
       });
       renderBabyChart();
+      renderTrend();
+    }
+
+    // ================= 健康曲線分析（每日／每週／每月） =================
+    // zeroIsEmpty：0 代表當天沒記錄，不畫也不列入平均
+    // sum：每週、每月看總計，其餘看每日平均
+    const TREND_METRICS = {
+      weight:   { name: '體重', unit: 'kg', field: 'weight', digits: 1, zeroIsEmpty: true },
+      kcal:     { name: '熱量', unit: 'kcal', field: 'total_kcal', digits: 0, zeroIsEmpty: true, skipToday: true, goal: p => p.kcal_limit, goalText: '上限' },
+      protein:  { name: '蛋白質', unit: 'g', field: 'total_protein', digits: 1, zeroIsEmpty: true, skipToday: true, goal: p => p.protein_goal, goalText: '目標' },
+      water:    { name: '喝水', unit: 'ml', field: 'water_ml', digits: 0, zeroIsEmpty: true, skipToday: true, goal: p => p.water_goal, goalText: '目標' },
+      steps:    { name: '步數', unit: '步', field: 'steps', digits: 0, zeroIsEmpty: true, skipToday: true, goal: p => p.step_goal || 8000, goalText: '目標' },
+      exercise: { name: '運動消耗', unit: 'kcal', field: 'exercise_kcal', digits: 0, zeroIsEmpty: false, sum: true }
+    };
+
+    function setTrendPeriod(v) { state.trendPeriod = v; renderTrend(); }
+    function setTrendMetric(v) { state.trendMetric = v; renderTrend(); }
+
+    function buildTrendBuckets(period) {
+      const t = new Date(state.today + 'T00:00:00');
+      const y = t.getFullYear(), m = t.getMonth(), d = t.getDate();
+      const md = x => `${x.getMonth() + 1}/${x.getDate()}`;
+      const out = [];
+      if (period === 'day') {
+        for (let i = 29; i >= 0; i--) {
+          const a = new Date(y, m, d - i), ds = getLocalDateStr(a);
+          out.push({ start: ds, end: ds, label: md(a), title: formatDateTW(ds) });
+        }
+      } else if (period === 'week') {
+        const mon = d - (t.getDay() + 6) % 7;
+        for (let i = 11; i >= 0; i--) {
+          const a = new Date(y, m, mon - i * 7), b = new Date(y, m, mon - i * 7 + 6);
+          out.push({ start: getLocalDateStr(a), end: getLocalDateStr(b), label: md(a), title: `${md(a)}～${md(b)}` });
+        }
+      } else {
+        for (let i = 11; i >= 0; i--) {
+          const a = new Date(y, m - i, 1), b = new Date(y, m - i + 1, 0);
+          out.push({ start: getLocalDateStr(a), end: getLocalDateStr(b), label: `${a.getMonth() + 1}月`, title: `${a.getFullYear()}年${a.getMonth() + 1}月` });
+        }
+      }
+      return out;
+    }
+
+    function computeTrend(metricKey, period) {
+      const c = TREND_METRICS[metricKey];
+      const round = v => Math.round(v * 10 ** c.digits) / 10 ** c.digits;
+      const days = state.dailyLogs
+        .filter(l => l.log_date <= state.today && l[c.field] != null && !(c.zeroIsEmpty && Number(l[c.field]) === 0))
+        .filter(l => !(c.skipToday && period !== 'day' && l.log_date === state.today))
+        .map(l => ({ date: l.log_date, v: Number(l[c.field]) }));
+      let buckets = buildTrendBuckets(period).map(b => {
+        const vals = days.filter(x => x.date >= b.start && x.date <= b.end).map(x => x.v);
+        const total = vals.reduce((s, v) => s + v, 0);
+        return { ...b, vals, value: vals.length ? round(c.sum ? total : total / vals.length) : null };
+      });
+      const first = buckets.findIndex(b => b.value != null);
+      buckets = first < 0 ? [] : buckets.slice(first);
+      const pts = buckets.filter(b => b.value != null).map(b => b.value);
+      const base = c.sum ? pts : buckets.flatMap(b => b.vals);
+      return {
+        buckets,
+        avg: base.length ? round(base.reduce((s, v) => s + v, 0) / base.length) : null,
+        max: pts.length ? Math.max(...pts) : null,
+        min: pts.length ? Math.min(...pts) : null
+      };
+    }
+
+    function renderTrend() {
+      document.querySelectorAll('[data-tperiod]').forEach(b => b.classList.toggle('active', b.dataset.tperiod === state.trendPeriod));
+      document.querySelectorAll('[data-tmetric]').forEach(b => b.classList.toggle('active', b.dataset.tmetric === state.trendMetric));
+      if (!document.getElementById('trendChart').offsetParent && !document.getElementById('trendEmpty').offsetParent) return;
+
+      const period = state.trendPeriod;
+      const c = TREND_METRICS[state.trendMetric];
+      const t = computeTrend(state.trendMetric, period);
+      const goal = c.goal ? Number(c.goal(state.profile)) : null;
+      const fmt = v => v == null ? '—' : `${v.toLocaleString()} ${c.unit}`;
+      const how = period === 'day' ? '' : (c.sum ? '總計' : '每日平均');
+      const range = { day: '最近 30 天', week: '最近 12 週', month: '最近 12 個月' }[period];
+
+      document.getElementById('trendSubtitle').textContent =
+        `${c.name}${how ? `・${how}` : ''} (${c.unit}) · ${range}${goal ? ` · 虛線＝${c.goalText} ${goal.toLocaleString()}` : ''}`;
+      document.getElementById('trendAvg').textContent = t.avg == null ? '—' : t.avg.toLocaleString();
+      document.getElementById('trendMax').textContent = t.max == null ? '—' : t.max.toLocaleString();
+      document.getElementById('trendMin').textContent = t.min == null ? '—' : t.min.toLocaleString();
+      const notes = [];
+      if (c.zeroIsEmpty) notes.push('沒有紀錄的日子不列入平均');
+      if (c.skipToday && period !== 'day') notes.push('今天還沒過完，先不列入');
+      document.getElementById('trendNote').textContent = notes.length ? `💡 ${notes.join('；')}。` : '';
+
+      if (trendChartInst) { trendChartInst.destroy(); trendChartInst = null; }
+      const empty = !t.buckets.length;
+      document.getElementById('trendChartBox').classList.toggle('hidden', empty);
+      document.getElementById('trendEmpty').classList.toggle('hidden', !empty);
+      if (empty) return;
+
+      const line = '#C4667C';
+      const datasets = [{
+        label: c.name,
+        data: t.buckets.map(b => b.value),
+        borderColor: line, borderWidth: 2,
+        backgroundColor: 'rgba(242, 194, 204, 0.28)', fill: state.trendMetric !== 'weight',
+        pointBackgroundColor: line, pointBorderColor: '#FFFFFF', pointBorderWidth: 1.5,
+        pointRadius: period === 'day' ? 3.5 : 4.5, pointHoverRadius: 6,
+        cubicInterpolationMode: 'monotone', spanGaps: true,
+        segment: { borderColor: x => (x.p0.skip || x.p1.skip) ? 'rgba(196, 102, 124, 0.4)' : undefined }
+      }];
+      if (goal) datasets.push({
+        label: c.goalText, data: t.buckets.map(() => goal),
+        borderColor: '#8E7177', borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 0, fill: false
+      });
+      trendChartInst = new Chart(document.getElementById('trendChart').getContext('2d'), {
+        type: 'line',
+        data: { labels: t.buckets.map(b => b.label), datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              displayColors: false,
+              callbacks: {
+                title: items => t.buckets[items[0].dataIndex].title,
+                label: i => `${i.datasetIndex === 0 ? c.name + how : c.goalText}：${fmt(i.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#8E7177', maxRotation: 0, autoSkip: true, maxTicksLimit: period === 'day' ? 6 : 12 }, grid: { display: false } },
+            y: { beginAtZero: state.trendMetric !== 'weight', grace: state.trendMetric === 'weight' ? '15%' : '5%', ticks: { color: '#8E7177', maxTicksLimit: 6 }, grid: { color: '#FCEBF0' } }
+          }
+        }
+      });
     }
 
     function renderBabyChart() {
@@ -1513,21 +1666,21 @@
         type: 'line',
         data: {
           datasets: [
-            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E3CDD3', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#EFD3DA', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P3',  data: months.map((m, i) => ({ x: m, y: p3[i] })),  borderColor: '#F4E5E9', borderDash: [4, 4], pointRadius: 0 },
-            { label: BABY_NAME, data: pts, borderColor: '#C2909C', backgroundColor: '#EFD3DA', pointBorderColor: '#5E4950', pointRadius: 5.5, showLine: true }
+            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E5B8C3', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#F2C2CC', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P3',  data: months.map((m, i) => ({ x: m, y: p3[i] })),  borderColor: '#F5DAE0', borderDash: [4, 4], pointRadius: 0 },
+            { label: BABY_NAME, data: pts, borderColor: '#D98FA0', backgroundColor: '#F2C2CC', pointBorderColor: '#5C4549', pointRadius: 5.5, showLine: true }
           ]
         },
         options: {
-          plugins: { legend: { labels: { color: '#9A848B' } } },
+          plugins: { legend: { labels: { color: '#8E7177' } } },
           scales: {
-            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#9A848B' }, ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } },
+            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#8E7177' }, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
             y: {
               min: isWeight ? 7 : 68,
               max: isWeight ? 20 : 108,
-              title: { display: true, text: isWeight ? 'kg' : 'cm', color: '#9A848B' },
-              ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' }
+              title: { display: true, text: isWeight ? 'kg' : 'cm', color: '#8E7177' },
+              ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' }
             }
           }
         }
@@ -1546,11 +1699,12 @@
     }
 
     function switchHealthSub(sub) {
-      ['overview', 'meals', 'daily'].forEach(s => {
+      ['overview', 'meals', 'daily', 'trend'].forEach(s => {
         document.getElementById(`health-${s}`).classList.toggle('hidden', s !== sub);
         document.querySelector(`.pill-tab[data-sub="${s}"]`).classList.toggle('active', s === sub);
       });
       if (sub === 'overview') setTimeout(renderCharts, 50);
+      if (sub === 'trend') setTimeout(renderTrend, 50);
     }
 
     function openDayModal(dateStr) {
@@ -1778,6 +1932,78 @@
       const note = document.getElementById('inputNote').value.trim();
       await upsertDailyLog(state.today, { steps, note });
       showToast('已更新步數與備註');
+    }
+
+    // ================= 補登喝水與步數 =================
+    function setBackfillDay(daysAgo) {
+      const t = new Date(state.today + 'T00:00:00');
+      setBackfillDate(getLocalDateStr(new Date(t.getFullYear(), t.getMonth(), t.getDate() - daysAgo)));
+    }
+
+    function setBackfillDate(dateStr) {
+      document.getElementById('bfDate').value = dateStr;
+      loadBackfill();
+    }
+
+    // 選日期後帶出當天已有的數字，方便直接修改
+    function loadBackfill() {
+      const el = document.getElementById('bfDate');
+      el.max = state.today;
+      const date = el.value;
+      document.querySelectorAll('[data-bfday]').forEach(b => b.classList.toggle('active', !!date && -daysDiffFromToday(date) === Number(b.dataset.bfday)));
+      const log = state.dailyLogs.find(l => l.log_date === date) || {};
+      document.getElementById('bfWater').value = log.water_ml || '';
+      document.getElementById('bfSteps').value = log.steps || '';
+      document.getElementById('bfHint').textContent = date
+        ? `${formatDateTW(date)} 目前：喝水 ${Number(log.water_ml || 0).toLocaleString()} ml · ${Number(log.steps || 0).toLocaleString()} 步。請填當天總量，會取代原本數字；留空則不更改。`
+        : '請先選日期';
+    }
+
+    function backfillFromModal() {
+      const date = state.openModalDate;
+      closeDayModal();
+      setBackfillDate(date);
+      document.getElementById('backfillCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function saveBackfill() {
+      const date = document.getElementById('bfDate').value;
+      if (!date) return showToast('請先選日期');
+      if (date > state.today) return showToast('不能補登未來的日期');
+      const patch = {};
+      for (const [id, key] of [['bfWater', 'water_ml'], ['bfSteps', 'steps']]) {
+        const el = document.getElementById(id);
+        if (el.value.trim() === '') {
+          if (el.validity.badInput) return showToast('請輸入數字');
+          continue;
+        }
+        const n = Math.round(Number(el.value));
+        if (!(n >= 0)) return showToast('請輸入 0 以上的數字');
+        patch[key] = n;
+      }
+      if (!Object.keys(patch).length) return showToast('請填喝水量或步數');
+
+      const btn = document.getElementById('bfSave');
+      btn.disabled = true;
+      try {
+        // 只更新喝水與步數，不動當天的體重、飲食和備註；當天沒有紀錄才新增一筆
+        const upd = await sb.from('joan_daily_logs').update(patch).eq('log_date', date).select();
+        if (upd.error) throw upd.error;
+        if (!upd.data.length) {
+          const row = { log_date: date, weight: null, steps: 0, exercise_kcal: 0, water_ml: 0, total_kcal: 0, total_protein: 0, note: '', ...patch };
+          const ins = await sb.from('joan_daily_logs').insert(row);
+          if (ins.error) throw ins.error;
+        }
+        Object.assign(getLogByDate(date), patch);
+        renderAll();
+        loadBackfill();
+        showToast(`已補登 ${formatDateTW(date)}`);
+      } catch (err) {
+        console.error(err);
+        showToast('補登失敗，請檢查網路後再試一次');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function syncDateMealTotals(dateStr) {
