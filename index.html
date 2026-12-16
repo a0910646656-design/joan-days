@@ -528,6 +528,7 @@
             <input type="number" step="0.1" id="inputBodyFat" placeholder="體脂 %" />
             <button class="btn" style="white-space:nowrap;" onclick="saveBodyFat()">🩷 記下</button>
           </div>
+          <div id="fatHistory" style="margin-top:10px;"></div>
         </div>
 
         <div class="card">
@@ -1774,6 +1775,13 @@
         document.getElementById('hFatDiff').textContent = '—';
         document.getElementById('hFatPrev').textContent = last ? '下次量完就能比較' : '';
       }
+      document.getElementById('fatHistory').innerHTML = fats.length
+        ? '<div class="list-sub" style="margin-bottom:4px;">體脂紀錄（按 ✕ 刪除）</div>' + fats.slice(0, 12).map(l => `
+            <div class="list-item">
+              <div class="list-main">${formatDateTW(l.log_date)} · ${l.body_fat}%</div>
+              <div class="item-actions"><button class="icon-btn del" onclick="deleteBodyFat('${l.log_date}')">✕</button></div>
+            </div>`).join('')
+        : '';
       const fd = document.getElementById('inputBodyFatDate');
       fd.max = state.today;
       if (!fd.value) fd.value = state.today;
@@ -2213,6 +2221,12 @@
       document.getElementById('inputBodyFat').value = '';
       document.getElementById('inputBodyFatDate').value = state.today;
       showToast(date === state.today ? `已紀錄體脂 ${val}%` : `已補登 ${formatDateTW(date)} 體脂 ${val}%`);
+    }
+
+    // 只清掉那天的體脂，體重、飲食等其他紀錄不動
+    async function deleteBodyFat(date) {
+      await upsertDailyLog(date, { body_fat: null });
+      showToast(`已刪除 ${formatDateTW(date)} 的體脂`);
     }
 
     async function saveDailyActivity() {
