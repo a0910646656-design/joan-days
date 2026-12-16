@@ -7,6 +7,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="安日 JOAN" />
   <title>安日 JOAN DAYS</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="theme-color" content="#FDF4F6" />
 
   <!-- ==================== ⚙️ Supabase 連線設定（已填入正確網址與金鑰） ==================== -->
   <script>
@@ -219,6 +223,10 @@
     }
     .nav-item.active { color: var(--accent); background: var(--soft); }
     .nav-icon { font-size: 18px; }
+    .nav-icon { height: 26px; display: flex; align-items: center; justify-content: center; }
+    .nav-icon .ni { width: 26px; height: 26px; display: block; }
+    .nav-item .ni.on, .nav-item.active .ni.off { display: none; }
+    .nav-item.active .ni.on { display: block; }
 
     .hidden { display: none !important; }
     .toast {
@@ -769,12 +777,12 @@
 
   <!-- 底部 6 分頁導覽列 -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span>總覽</span></button>
-    <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar')"><span class="nav-icon">📅</span><span>行程</span></button>
-    <button class="nav-item" data-tab="health" onclick="switchTab('health')"><span class="nav-icon">♡</span><span>健康</span></button>
-    <button class="nav-item" data-tab="baby" onclick="switchTab('baby')"><span class="nav-icon">🌰</span><span>栗子</span></button>
-    <button class="nav-item" data-tab="finance" onclick="switchTab('finance')"><span class="nav-icon">👛</span><span>記帳</span></button>
-    <button class="nav-item" data-tab="yarn" onclick="switchTab('yarn')"><span class="nav-icon">🧶</span><span>毛線</span></button>
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon"><img class="ni off" src="icons/home.png" alt=""><img class="ni on" src="icons/home_on.png" alt=""></span><span>總覽</span></button>
+    <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar')"><span class="nav-icon"><img class="ni off" src="icons/calendar.png" alt=""><img class="ni on" src="icons/calendar_on.png" alt=""></span><span>行程</span></button>
+    <button class="nav-item" data-tab="health" onclick="switchTab('health')"><span class="nav-icon"><img class="ni off" src="icons/health.png" alt=""><img class="ni on" src="icons/health_on.png" alt=""></span><span>健康</span></button>
+    <button class="nav-item" data-tab="baby" onclick="switchTab('baby')"><span class="nav-icon"><img class="ni off" src="icons/chestnut.png" alt=""><img class="ni on" src="icons/chestnut_on.png" alt=""></span><span>栗子</span></button>
+    <button class="nav-item" data-tab="finance" onclick="switchTab('finance')"><span class="nav-icon"><img class="ni off" src="icons/money.png" alt=""><img class="ni on" src="icons/money_on.png" alt=""></span><span>記帳</span></button>
+    <button class="nav-item" data-tab="yarn" onclick="switchTab('yarn')"><span class="nav-icon"><img class="ni off" src="icons/yarn.png" alt=""><img class="ni on" src="icons/yarn_on.png" alt=""></span><span>毛線</span></button>
   </nav>
 
   <script>
