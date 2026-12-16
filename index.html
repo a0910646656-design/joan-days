@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <meta name="theme-color" content="#FDF4F6" />
+  <meta name="theme-color" content="#FCF7F8" />
 
   <!-- ==================== ⚙️ Supabase 連線設定（已填入正確網址與金鑰） ==================== -->
   <script>
@@ -22,18 +22,19 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #FDF4F6;
+      /* 顏色：柔和霧粉色系（和 LINE 機器人卡片同一套） */
+      --bg: #FCF7F8;
       --card: #FFFFFF;
-      --soft: #FCEBF0;
-      --primary: #F2C2CC;
-      --accent: #D98FA0;
-      --text: #5C4549;
-      --muted: #8E7177;
-      --border: #F4DCE2;
-      --danger: #D1606E;
+      --soft: #F8EDF0;
+      --primary: #EFD3DA;
+      --accent: #C2909C;
+      --text: #5E4950;
+      --muted: #9A848B;
+      --border: #F3E4E8;
+      --danger: #C98585;
       --success: #5D9C79;
       --radius: 20px;
-      --shadow: 0 4px 16px rgba(217, 143, 160, 0.09);
+      --shadow: 0 4px 16px rgba(170, 130, 140, 0.08);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -49,8 +50,8 @@
     header h1 { margin: 0; font-size: 16px; letter-spacing: 1.5px; font-weight: 700; }
     .container { max-width: 520px; margin: 0 auto; padding: 16px; }
     .banner {
-      background: linear-gradient(135deg, #F5C9D3 0%, #FCEBF0 100%);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #F0BDC8;
+      background: linear-gradient(135deg, #F3DEE4 0%, #F8EDF0 100%);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #ECD2D9;
     }
     .banner .sub { font-size: 12px; color: var(--muted); letter-spacing: 1px; font-weight: 600; }
     .banner .date { font-size: 26px; font-weight: 700; margin: 4px 0; }
@@ -58,7 +59,7 @@
 
     .watch-pill {
       display: flex; align-items: center; gap: 6px;
-      background: #F8DCE3; color: var(--text); border: 1px solid #F0C4CF;
+      background: #F7EAEE; color: var(--text); border: 1px solid #EED6DC;
       border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 600;
       width: 100%; margin-bottom: 14px;
     }
@@ -66,14 +67,14 @@
       background: var(--card); border-radius: var(--radius); padding: 18px;
       margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-    .card-pink { background: linear-gradient(135deg, #F4C5D0 0%, #F9DCE3 100%); border: 1px solid #ECB5C2; }
+    .card-pink { background: linear-gradient(135deg, #F2DCE2 0%, #F9EDF0 100%); border: 1px solid #EBD3DA; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .card-title { font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 6px; }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F7E0E6; }
+    .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F6EBEE; }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .stat-value { font-size: 20px; font-weight: 700; margin: 2px 0; }
     .stat-sub { font-size: 11px; color: var(--muted); }
@@ -138,7 +139,7 @@
       border-radius: 99px; background: var(--soft); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
     }
     .tag.done { background: #E9F5EE; color: #447D5D; border-color: #C9E6D5; }
-    .tag.warn { background: #FDECEF; color: #C75668; border-color: #F6C8D1; }
+    .tag.warn { background: #FBF1F3; color: #B97C86; border-color: #F2DCE2; }
 
     /* 行事曆樣式 */
     .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
@@ -1477,18 +1478,18 @@
           datasets: [{
             label: '體重 (kg)',
             data: wLogs.map(l => l.weight),
-            borderColor: '#D98FA0',
+            borderColor: '#C2909C',
             backgroundColor: 'rgba(242, 194, 204, 0.4)',
             pointBackgroundColor: '#FFFFFF',
-            pointBorderColor: '#D98FA0',
+            pointBorderColor: '#C2909C',
             fill: true, tension: 0.3, pointRadius: 3.5
           }]
         },
         options: {
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
-            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } }
+            x: { ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } },
+            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } }
           }
         }
       });
@@ -1512,21 +1513,21 @@
         type: 'line',
         data: {
           datasets: [
-            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E5B8C3', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#F2C2CC', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P3',  data: months.map((m, i) => ({ x: m, y: p3[i] })),  borderColor: '#F5DAE0', borderDash: [4, 4], pointRadius: 0 },
-            { label: BABY_NAME, data: pts, borderColor: '#D98FA0', backgroundColor: '#F2C2CC', pointBorderColor: '#5C4549', pointRadius: 5.5, showLine: true }
+            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E3CDD3', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#EFD3DA', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P3',  data: months.map((m, i) => ({ x: m, y: p3[i] })),  borderColor: '#F4E5E9', borderDash: [4, 4], pointRadius: 0 },
+            { label: BABY_NAME, data: pts, borderColor: '#C2909C', backgroundColor: '#EFD3DA', pointBorderColor: '#5E4950', pointRadius: 5.5, showLine: true }
           ]
         },
         options: {
-          plugins: { legend: { labels: { color: '#8E7177' } } },
+          plugins: { legend: { labels: { color: '#9A848B' } } },
           scales: {
-            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#8E7177' }, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
+            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#9A848B' }, ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } },
             y: {
               min: isWeight ? 7 : 68,
               max: isWeight ? 20 : 108,
-              title: { display: true, text: isWeight ? 'kg' : 'cm', color: '#8E7177' },
-              ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' }
+              title: { display: true, text: isWeight ? 'kg' : 'cm', color: '#9A848B' },
+              ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' }
             }
           }
         }
