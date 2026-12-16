@@ -524,7 +524,8 @@
           </div>
           <div class="list-sub" id="fatReminder" style="margin-bottom:10px;"></div>
           <div class="form-row">
-            <input type="number" step="0.1" id="inputBodyFat" placeholder="體脂率 %，例如：28.5" />
+            <input type="date" id="inputBodyFatDate" style="max-width:150px; font-size:13px; padding:8px;" />
+            <input type="number" step="0.1" id="inputBodyFat" placeholder="體脂 %" />
             <button class="btn" style="white-space:nowrap;" onclick="saveBodyFat()">🩷 記下</button>
           </div>
         </div>
@@ -1773,6 +1774,9 @@
         document.getElementById('hFatDiff').textContent = '—';
         document.getElementById('hFatPrev').textContent = last ? '下次量完就能比較' : '';
       }
+      const fd = document.getElementById('inputBodyFatDate');
+      fd.max = state.today;
+      if (!fd.value) fd.value = state.today;
       const thisMonth = state.today.slice(0, 7);
       document.getElementById('fatReminder').textContent = last && last.log_date.slice(0, 7) === thisMonth
         ? `✓ 這個月量過了，下次 ${Number(thisMonth.slice(5)) % 12 + 1} 月再量就好`
@@ -2203,9 +2207,12 @@
     async function saveBodyFat() {
       const val = parseFloat(document.getElementById('inputBodyFat').value);
       if (!(val > 0 && val < 70)) return showToast('請輸入體脂率，例如 28.5');
-      await upsertDailyLog(state.today, { body_fat: val });
+      const date = document.getElementById('inputBodyFatDate').value || state.today;
+      if (date > state.today) return showToast('不能記未來的日期');
+      await upsertDailyLog(date, { body_fat: val });
       document.getElementById('inputBodyFat').value = '';
-      showToast(`已紀錄體脂 ${val}%`);
+      document.getElementById('inputBodyFatDate').value = state.today;
+      showToast(date === state.today ? `已紀錄體脂 ${val}%` : `已補登 ${formatDateTW(date)} 體脂 ${val}%`);
     }
 
     async function saveDailyActivity() {
