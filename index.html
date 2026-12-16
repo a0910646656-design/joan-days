@@ -235,6 +235,34 @@
       font-size: 13px; z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .toast.show { opacity: 1; }
+
+    /* ===== 電腦版版面（螢幕寬度 900px 以上才會套用，手機不受影響）===== */
+    @media (min-width: 900px) {
+      body { padding-left: 220px; }
+      body > header { display: none; }
+      .bottom-nav {
+        top: 0; bottom: 0; right: auto; width: 220px;
+        flex-direction: column; justify-content: flex-start; gap: 6px;
+        padding: 28px 16px; border-top: none; border-right: 1px solid var(--border);
+      }
+      .bottom-nav::before {
+        content: '安日 JOAN DAYS'; display: block; font-size: 18px; font-weight: 800;
+        letter-spacing: 1px; color: var(--accent); padding: 0 12px 22px;
+      }
+      .nav-item {
+        flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%;
+        font-size: 15px; padding: 11px 14px;
+      }
+      .nav-item:hover { background: var(--soft); }
+      .container { max-width: 1120px; padding: 28px 32px 48px; }
+      /* 卡片排成左右兩欄，像瀑布一樣往下排，不會留空洞 */
+      main > section:not(.hidden) { column-count: 2; column-gap: 20px; }
+      main > section > * { break-inside: avoid; column-span: all; }
+      main > section > .card { column-span: none; display: inline-block; width: 100%; margin-bottom: 20px; }
+      .modal-backdrop { align-items: center; padding-left: 220px; }
+      .modal-sheet { border-radius: 24px; max-width: 560px; }
+      .toast { left: calc(50% + 110px); }
+    }
   </style>
 </head>
 <body>
@@ -777,12 +805,12 @@
 
   <!-- 底部 6 分頁導覽列 -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon"><img class="ni off" src="icons/home.png" alt=""><img class="ni on" src="icons/home_on.png" alt=""></span><span>總覽</span></button>
-    <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar')"><span class="nav-icon"><img class="ni off" src="icons/calendar.png" alt=""><img class="ni on" src="icons/calendar_on.png" alt=""></span><span>行程</span></button>
-    <button class="nav-item" data-tab="health" onclick="switchTab('health')"><span class="nav-icon"><img class="ni off" src="icons/health.png" alt=""><img class="ni on" src="icons/health_on.png" alt=""></span><span>健康</span></button>
-    <button class="nav-item" data-tab="baby" onclick="switchTab('baby')"><span class="nav-icon"><img class="ni off" src="icons/chestnut.png" alt=""><img class="ni on" src="icons/chestnut_on.png" alt=""></span><span>栗子</span></button>
-    <button class="nav-item" data-tab="finance" onclick="switchTab('finance')"><span class="nav-icon"><img class="ni off" src="icons/money.png" alt=""><img class="ni on" src="icons/money_on.png" alt=""></span><span>記帳</span></button>
-    <button class="nav-item" data-tab="yarn" onclick="switchTab('yarn')"><span class="nav-icon"><img class="ni off" src="icons/yarn.png" alt=""><img class="ni on" src="icons/yarn_on.png" alt=""></span><span>毛線</span></button>
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon"><img class="ni off" src="home.png" alt=""><img class="ni on" src="home_on.png" alt=""></span><span>總覽</span></button>
+    <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar')"><span class="nav-icon"><img class="ni off" src="calendar.png" alt=""><img class="ni on" src="calendar_on.png" alt=""></span><span>行程</span></button>
+    <button class="nav-item" data-tab="health" onclick="switchTab('health')"><span class="nav-icon"><img class="ni off" src="health.png" alt=""><img class="ni on" src="health_on.png" alt=""></span><span>健康</span></button>
+    <button class="nav-item" data-tab="baby" onclick="switchTab('baby')"><span class="nav-icon"><img class="ni off" src="chestnut.png" alt=""><img class="ni on" src="chestnut_on.png" alt=""></span><span>栗子</span></button>
+    <button class="nav-item" data-tab="finance" onclick="switchTab('finance')"><span class="nav-icon"><img class="ni off" src="money.png" alt=""><img class="ni on" src="money_on.png" alt=""></span><span>記帳</span></button>
+    <button class="nav-item" data-tab="yarn" onclick="switchTab('yarn')"><span class="nav-icon"><img class="ni off" src="yarn.png" alt=""><img class="ni on" src="yarn_on.png" alt=""></span><span>毛線</span></button>
   </nav>
 
   <script>
