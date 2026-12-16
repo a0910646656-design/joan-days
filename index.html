@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <meta name="theme-color" content="#FDF4F6" />
+  <meta name="theme-color" content="#FCF7F8" />
 
   <!-- ==================== ⚙️ Supabase 連線設定（已填入正確網址與金鑰） ==================== -->
   <script>
@@ -22,18 +22,19 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #FDF4F6;
+      /* 顏色：柔和霧粉色系（和 LINE 機器人卡片同一套） */
+      --bg: #FCF7F8;
       --card: #FFFFFF;
-      --soft: #FCEBF0;
-      --primary: #F2C2CC;
-      --accent: #D98FA0;
-      --text: #5C4549;
-      --muted: #8E7177;
-      --border: #F4DCE2;
-      --danger: #D1606E;
+      --soft: #F8EDF0;
+      --primary: #EFD3DA;
+      --accent: #C2909C;
+      --text: #5E4950;
+      --muted: #9A848B;
+      --border: #F3E4E8;
+      --danger: #C98585;
       --success: #5D9C79;
       --radius: 20px;
-      --shadow: 0 4px 16px rgba(217, 143, 160, 0.09);
+      --shadow: 0 4px 16px rgba(170, 130, 140, 0.08);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -49,8 +50,8 @@
     header h1 { margin: 0; font-size: 16px; letter-spacing: 1.5px; font-weight: 700; }
     .container { max-width: 520px; margin: 0 auto; padding: 16px; }
     .banner {
-      background: linear-gradient(135deg, #F5C9D3 0%, #FCEBF0 100%);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #F0BDC8;
+      background: linear-gradient(135deg, #F3DEE4 0%, #F8EDF0 100%);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #ECD2D9;
     }
     .banner .sub { font-size: 12px; color: var(--muted); letter-spacing: 1px; font-weight: 600; }
     .banner .date { font-size: 26px; font-weight: 700; margin: 4px 0; }
@@ -58,7 +59,7 @@
 
     .watch-pill {
       display: flex; align-items: center; gap: 6px;
-      background: #F8DCE3; color: var(--text); border: 1px solid #F0C4CF;
+      background: #F7EAEE; color: var(--text); border: 1px solid #EED6DC;
       border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 600;
       width: 100%; margin-bottom: 14px;
     }
@@ -66,14 +67,14 @@
       background: var(--card); border-radius: var(--radius); padding: 18px;
       margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
-    .card-pink { background: linear-gradient(135deg, #F4C5D0 0%, #F9DCE3 100%); border: 1px solid #ECB5C2; }
+    .card-pink { background: linear-gradient(135deg, #F2DCE2 0%, #F9EDF0 100%); border: 1px solid #EBD3DA; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .card-title { font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 6px; }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F7E0E6; }
+    .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F6EBEE; }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .stat-value { font-size: 20px; font-weight: 700; margin: 2px 0; }
     .stat-sub { font-size: 11px; color: var(--muted); }
@@ -103,7 +104,7 @@
     }
     .pill-tab.active { background: var(--primary); color: var(--text); border-color: var(--primary); }
 
-    .trend-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .trend-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     .trend-metrics .pill-tab { padding: 7px 4px; }
     .seg-toggle { display: flex; background: var(--soft); border-radius: 99px; padding: 4px; margin-bottom: 12px; }
     .seg-btn {
@@ -140,7 +141,7 @@
       border-radius: 99px; background: var(--soft); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
     }
     .tag.done { background: #E9F5EE; color: #447D5D; border-color: #C9E6D5; }
-    .tag.warn { background: #FDECEF; color: #C75668; border-color: #F6C8D1; }
+    .tag.warn { background: #FBF1F3; color: #B97C86; border-color: #F2DCE2; }
 
     /* 行事曆樣式 */
     .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
@@ -176,6 +177,19 @@
     .cal-cell.shift-off { background: #F5FAF6; }
     .cal-cell.shift-off.selected { background: #EAF5ED; }
     .cal-num { font-size: 12px; font-weight: 700; line-height: 1.2; }
+    /* 國定假日：日期變紅、底色淡粉、下面一行小字假日名稱 */
+    .cal-cell.holiday { background: #FBF1F3; }
+    .cal-cell.holiday .cal-num { color: var(--danger); }
+    .holiday-label { font-size: 9px; font-weight: 700; color: var(--danger); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    /* 每月收支成績單 */
+    .report-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .report-grade { width: 68px; height: 68px; border-radius: 50%; background: var(--soft); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: var(--accent); }
+    .report-grade.bad { color: var(--danger); }
+    .report-cat { margin-top: 10px; }
+    .report-cat-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .report-bar { height: 7px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+    .report-bar > div { height: 100%; background: var(--primary); border-radius: 99px; }
     .shift-badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 6px; line-height: 1.2; }
     .shift-badge.work { background: #F1E9EB; color: #8A767A; }
     .shift-badge.off { background: #E3F3E8; color: #4A825E; }
@@ -191,6 +205,8 @@
     }
     .upcoming-item:last-child { margin-bottom: 0; }
     .upcoming-meta { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .ev-loc { display: inline-block; font-size: 12px; color: var(--muted); margin-top: 3px; text-decoration: none; }
+    .ev-loc:hover { color: var(--accent); text-decoration: underline; }
     .upcoming-title { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
     .vaccine-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
@@ -237,6 +253,38 @@
       font-size: 13px; z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .toast.show { opacity: 1; }
+
+    /* ===== 電腦版版面（螢幕寬度 900px 以上才會套用，手機不受影響）===== */
+    @media (min-width: 900px) {
+      body { padding-left: 220px; }
+      body > header { display: none; }
+      .bottom-nav {
+        top: 0; bottom: 0; right: auto; width: 220px;
+        flex-direction: column; justify-content: flex-start; gap: 6px;
+        padding: 28px 16px; border-top: none; border-right: 1px solid var(--border);
+      }
+      .bottom-nav::before {
+        content: '安日 JOAN DAYS'; display: block; font-size: 18px; font-weight: 800;
+        letter-spacing: 1px; color: var(--accent); padding: 0 12px 22px;
+      }
+      .nav-item {
+        flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%;
+        font-size: 15px; padding: 11px 14px;
+      }
+      .nav-item:hover { background: var(--soft); }
+      .container { max-width: 1120px; padding: 28px 32px 48px; }
+      /* 卡片排成左右兩欄，像瀑布一樣往下排，不會留空洞 */
+      main > section:not(.hidden) { column-count: 2; column-gap: 20px; }
+      main > section > * { break-inside: avoid; column-span: all; }
+      main > section > .card { column-span: none; display: inline-block; width: 100%; margin-bottom: 20px; }
+      /* 總覽：除了最上面的日期橫幅，其他區塊都一起排進兩欄，避免右邊留空 */
+      #tab-home > *:not(.banner) { column-span: none; display: inline-block; width: 100%; margin-bottom: 20px; vertical-align: top; }
+      #tab-home > .banner { margin-bottom: 20px; }
+      #tab-home > .grid-2 { display: grid; break-inside: avoid; }
+      .modal-backdrop { align-items: center; padding-left: 220px; }
+      .modal-sheet { border-radius: 24px; max-width: 560px; }
+      .toast { left: calc(50% + 110px); }
+    }
   </style>
 </head>
 <body>
@@ -352,7 +400,6 @@
     <section id="tab-calendar" class="hidden">
       <div style="margin-bottom:12px;">
         <h2 style="margin:0 0 4px 0; font-size:22px;">行程 · 行事曆</h2>
-        <div class="list-sub">班表柔和標記 · 聚餐與出門跳色放大不遺漏</div>
       </div>
 
       <div class="pill-tabs">
@@ -420,7 +467,11 @@
             <div class="form-row">
               <input type="text" id="evTitle" placeholder="輸入行程（例：姊妹聚餐、帶栗子出門、老公生日）" />
             </div>
+            <div class="form-row">
+              <input type="text" id="evLocation" placeholder="📍 地點（選填，例：桃園海底撈龍岡店）" />
+            </div>
             <button class="btn" style="width:100%;" onclick="addCalendarEvent()">+ 加入這天行程</button>
+            <div class="list-sub" style="margin-top:8px; text-align:center;">📅 會自動同步到 Google 行事曆（約 5 分鐘內）</div>
           </div>
         </div>
       </div>
@@ -466,22 +517,47 @@
         </div>
 
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:10px;">📈 體重趨勢</h3>
-          <canvas id="weightChart" height="185"></canvas>
+          <h3 class="card-title" style="margin-bottom:12px;">🩷 體脂（每月量一次）</h3>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="stat-box"><div class="stat-label">最新體脂</div><div class="stat-value" id="hLatestFat">—</div><div class="stat-sub" id="hLatestFatDate"></div></div>
+            <div class="stat-box"><div class="stat-label">和上次比</div><div class="stat-value" id="hFatDiff">—</div><div class="stat-sub" id="hFatPrev"></div></div>
+          </div>
+          <div class="list-sub" id="fatReminder" style="margin-bottom:10px;"></div>
+          <div class="form-row">
+            <input type="number" step="0.1" id="inputBodyFat" placeholder="體脂率 %，例如：28.5" />
+            <button class="btn" style="white-space:nowrap;" onclick="saveBodyFat()">🩷 記下</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">📈 體重趨勢</h3>
+          <div class="seg-toggle">
+            <button class="seg-btn active" data-wperiod="day" onclick="setWeightPeriod('day')">每日</button>
+            <button class="seg-btn" data-wperiod="week" onclick="setWeightPeriod('week')">每週</button>
+            <button class="seg-btn" data-wperiod="month" onclick="setWeightPeriod('month')">每月</button>
+          </div>
+          <div class="list-sub" id="weightChartSub" style="margin-bottom:8px;"></div>
+          <div id="weightChartBox" style="position:relative; height:220px;"><canvas id="weightChart" role="img" aria-label="體重趨勢圖"></canvas></div>
+          <div class="list-sub hidden" id="weightChartEmpty" style="padding:40px 0; text-align:center;">還沒有體重紀錄</div>
         </div>
       </div>
 
       <!-- 健康子頁 2：飲食紀錄 -->
       <div id="health-meals" class="hidden">
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:12px;">➕ 新增今日飲食</h3>
+          <h3 class="card-title" style="margin-bottom:12px;">➕ 新增飲食</h3>
+          <div class="pill-tabs" style="margin-bottom:10px;">
+            <button class="pill-tab active" data-mealday="0" onclick="setMealDay(0)">今天</button>
+            <button class="pill-tab" data-mealday="1" onclick="setMealDay(1)">昨天</button>
+            <button class="pill-tab" data-mealday="2" onclick="setMealDay(2)">前天</button>
+            <input type="date" id="mealDate" onchange="setMealDate(this.value)" style="width:auto; flex:1; min-width:0; padding:6px 8px; font-size:13px;" />
+          </div>
           <div class="form-row">
-            <select id="mealType" style="max-width:105px;">
-              <option value="早餐">早餐</option>
-              <option value="午餐">午餐</option>
-              <option value="晚餐">晚餐</option>
-              <option value="點心">點心</option>
-              <option value="宵夜">宵夜</option>
+            <select id="mealType" style="max-width:115px;">
+              <option value="早餐">🍳 早餐</option>
+              <option value="午餐">🍱 午餐</option>
+              <option value="晚餐">🍲 晚餐</option>
+              <option value="點心">🧁 點心</option>
             </select>
             <input type="text" id="mealContent" placeholder="吃了什麼？（例：雞胸肉餐盒）" />
           </div>
@@ -489,12 +565,12 @@
             <input type="number" id="mealKcal" placeholder="熱量 (kcal)" />
             <input type="number" step="0.1" id="mealProtein" placeholder="蛋白質 (g)" />
           </div>
-          <button class="btn" style="width:100%;" onclick="addMeal()">加入今日飲食</button>
+          <button class="btn" style="width:100%;" onclick="addMeal()" id="addMealBtn">加入今天的飲食</button>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">📋 今日餐點明細</h3>
+            <h3 class="card-title" id="mealListTitle">📋 今日餐點明細</h3>
             <span class="list-sub" id="todayMealSummary">0 kcal / 0 g</span>
           </div>
           <div id="mealList"></div>
@@ -591,6 +667,7 @@
           </div>
           <div class="trend-metrics">
             <button class="pill-tab active" data-tmetric="weight" onclick="setTrendMetric('weight')">體重</button>
+            <button class="pill-tab" data-tmetric="bodyfat" onclick="setTrendMetric('bodyfat')">體脂</button>
             <button class="pill-tab" data-tmetric="kcal" onclick="setTrendMetric('kcal')">熱量</button>
             <button class="pill-tab" data-tmetric="protein" onclick="setTrendMetric('protein')">蛋白質</button>
             <button class="pill-tab" data-tmetric="water" onclick="setTrendMetric('water')">喝水</button>
@@ -694,6 +771,21 @@
           <div class="stat-box"><div class="stat-label">本月收入</div><div class="stat-value" style="font-size:17px; color:var(--success);" id="finInc">$0</div></div>
           <div class="stat-box"><div class="stat-label">本月結餘</div><div class="stat-value" style="font-size:17px;" id="finBal">$0</div></div>
         </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;" id="reportTitle">📋 收支成績單</h3>
+        <div class="report-head">
+          <div class="report-grade" id="reportGrade">—</div>
+          <div>
+            <div style="font-size:17px; font-weight:700;" id="reportRate">儲蓄率 —</div>
+            <div class="list-sub" id="reportComment" style="margin-top:2px;"></div>
+          </div>
+        </div>
+        <div class="list-sub" id="reportCompare"></div>
+        <div id="reportCats"></div>
+        <div class="list-sub" id="reportInfo" style="margin-top:12px; line-height:1.7;"></div>
+        <div class="list-sub" style="margin-top:8px;">💡 等第看儲蓄率：A+ 30% 以上 · A 20% · B 10% · C 打平 · D 透支。每月 1 號 LINE 會推播上個月的成績單。</div>
       </div>
 
       <div class="card">
@@ -866,6 +958,7 @@
       events: [],
       babyChartMode: 'weight',
       trendPeriod: 'day',
+      weightPeriod: 'day',
       trendMetric: 'weight',
       calYear: nowDate.getFullYear(),
       calMonth: nowDate.getMonth(),
@@ -1000,7 +1093,7 @@
               <div class="upcoming-item" onclick="jumpToEventDate('${e.event_date}')">
                 <div>
                   <div class="upcoming-meta">${tag} · ${formatDateTW(e.event_date)} ${e.event_time || ''}</div>
-                  <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>
+                  <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${locHtml(e)}
                 </div>
                 <span style="color:var(--accent); font-weight:700;">›</span>
               </div>`;
@@ -1077,13 +1170,22 @@
           </div>`;
       }).join('');
 
-      const todayMeals = state.allMeals.filter(m => m.log_date === state.today);
-      document.getElementById('todayMealSummary').textContent = `${kcalUsed} kcal / ${proUsed} g`;
+      const mDate = state.mealDate || state.today;
+      const isTodayMeal = mDate === state.today;
+      const todayMeals = sortMeals(state.allMeals.filter(m => m.log_date === mDate));
+      const mKcal = todayMeals.reduce((s, m) => s + Number(m.kcal || 0), 0);
+      const mPro = Math.round(todayMeals.reduce((s, m) => s + Number(m.protein || 0), 0) * 10) / 10;
+      document.getElementById('mealDate').value = mDate;
+      document.getElementById('mealDate').max = state.today;
+      document.querySelectorAll('[data-mealday]').forEach(b => b.classList.toggle('active', -daysDiffFromToday(mDate) === Number(b.dataset.mealday)));
+      document.getElementById('mealListTitle').textContent = isTodayMeal ? '📋 今日餐點明細' : `📋 ${formatDateTW(mDate)} 餐點明細`;
+      document.getElementById('addMealBtn').textContent = isTodayMeal ? '加入今天的飲食' : `補登到 ${formatDateTW(mDate)}`;
+      document.getElementById('todayMealSummary').textContent = `${mKcal} kcal / ${mPro} g`;
       document.getElementById('mealList').innerHTML = todayMeals.length
         ? todayMeals.map(m => `
             <div class="list-item">
               <div>
-                <div class="list-main"><span class="tag" style="margin-right:6px;">${esc(m.meal_type)}</span>${esc(m.content)}</div>
+                <div class="list-main"><span class="tag" style="margin-right:6px;">${mealLabel(m.meal_type)}</span>${esc(m.content)}</div>
                 <div class="list-sub" style="margin-top:2px;">${m.kcal} kcal · 蛋白質 ${m.protein} g</div>
               </div>
               <div class="item-actions">
@@ -1091,7 +1193,7 @@
                 <button class="icon-btn del" onclick="deleteMeal(${m.id})">✕</button>
               </div>
             </div>`).join('')
-        : '<div class="list-sub">今天還沒有餐點紀錄</div>';
+        : `<div class="list-sub">${isTodayMeal ? '今天' : '這天'}還沒有餐點紀錄</div>`;
 
       document.getElementById('todayWorkoutSum').textContent = `${wkMin} 分鐘 · ${wkKcal} kcal`;
       document.getElementById('todayWorkoutList').innerHTML = todayWorkouts.length
@@ -1230,6 +1332,52 @@
       switchCalSub('month');
     }
 
+    // ================= 國定假日（行政院人事總處公告的放假日） =================
+    // 每年 6 月左右會公布隔年的日曆表，到時候在這裡加上新的一年就好
+    const TW_HOLIDAYS = {
+      // 2026（民國115年）
+      '2026-01-01': '元旦',
+      '2026-02-14': '春節', '2026-02-15': '小年夜', '2026-02-16': '除夕', '2026-02-17': '初一', '2026-02-18': '初二',
+      '2026-02-19': '初三', '2026-02-20': '補假', '2026-02-21': '春節', '2026-02-22': '春節',
+      '2026-02-27': '補假', '2026-02-28': '228',
+      '2026-04-03': '補假', '2026-04-04': '兒童節', '2026-04-05': '清明節', '2026-04-06': '補假',
+      '2026-05-01': '勞動節', '2026-06-19': '端午節',
+      '2026-09-25': '中秋節', '2026-09-28': '教師節',
+      '2026-10-09': '補假', '2026-10-10': '國慶日',
+      '2026-10-25': '光復節', '2026-10-26': '補假',
+      '2026-12-25': '行憲',
+      // 2027（民國116年）
+      '2027-01-01': '元旦',
+      '2027-02-04': '小年夜', '2027-02-05': '除夕', '2027-02-06': '初一', '2027-02-07': '初二', '2027-02-08': '初三',
+      '2027-02-09': '補假', '2027-02-10': '補假',
+      '2027-02-28': '228', '2027-03-01': '補假',
+      '2027-04-04': '兒童節', '2027-04-05': '清明節', '2027-04-06': '補假',
+      '2027-04-30': '補假', '2027-05-01': '勞動節', '2027-06-09': '端午節',
+      '2027-09-15': '中秋節', '2027-09-28': '教師節',
+      '2027-10-10': '國慶日', '2027-10-11': '補假', '2027-10-25': '光復節',
+      '2027-12-24': '補假', '2027-12-25': '行憲', '2027-12-31': '補假'
+    };
+
+    // 飲食依 早餐 → 午餐 → 晚餐 → 點心 排列；同一餐照記錄的先後（以前記的宵夜算點心）
+    const MEAL_ORDER = { '早餐': 1, '午餐': 2, '晚餐': 3, '點心': 4, '宵夜': 4 };
+    const MEAL_ICON = { '早餐': '🍳', '午餐': '🍱', '晚餐': '🍲', '點心': '🧁', '宵夜': '🧁' };
+    function mealLabel(t) { const n = t === '宵夜' ? '點心' : t; return `${MEAL_ICON[t] || '🍽️'} ${esc(n)}`; }
+
+    // 飲食紀錄要記到哪一天（可以補登昨天、前天或任何過去的日期）
+    function setMealDay(daysAgo) {
+      const t = new Date(state.today + 'T00:00:00');
+      setMealDate(getLocalDateStr(new Date(t.getFullYear(), t.getMonth(), t.getDate() - daysAgo)));
+    }
+    function setMealDate(d) {
+      if (!d) return;
+      if (d > state.today) { showToast('不能記未來的日期'); d = state.today; }
+      state.mealDate = d;
+      renderHomeAndHealth();
+    }
+    function sortMeals(list) {
+      return list.slice().sort((a, b) => (MEAL_ORDER[a.meal_type] || 9) - (MEAL_ORDER[b.meal_type] || 9) || (a.id || 0) - (b.id || 0));
+    }
+
     function renderCalendar() {
       const y = state.calYear;
       const m = state.calMonth;
@@ -1253,22 +1401,24 @@
         const ds = `${ymStr}-${String(day).padStart(2, '0')}`;
         const sh = shiftMap[ds];
         const evs = state.events.filter(e => e.event_date === ds);
+        const hol = TW_HOLIDAYS[ds];
         const cls = [
           'cal-cell',
+          hol ? 'holiday' : '',
           ds === state.today ? 'today' : '',
           (state.calSub !== 'shift' && ds === state.calSelectedDate) ? 'selected' : '',
           sh === 'OFF' ? 'shift-off' : ''
         ].join(' ');
-        const shHtml = sh === '上班' ? '<span class="shift-badge work">班</span>' : (sh === 'OFF' ? '<span class="shift-badge off">OFF</span>' : '');
+        const shHtml = sh === '上班' ? '<span class="shift-badge work">上班</span>' : (sh === 'OFF' ? '<span class="shift-badge off">OFF</span>' : '');
         const evHtml = evs.slice(0, 2).map(e => `<div class="cal-event-pill">${esc(e.title)}</div>`).join('')
           + (evs.length > 2 ? `<div style="font-size:9px; color:var(--accent); font-weight:700;">+${evs.length - 2}</div>` : '');
-        html += `<div class="${cls}" onclick="onCalDateClick('${ds}')"><span class="cal-num">${day}</span>${shHtml}${evHtml}</div>`;
+        html += `<div class="${cls}" onclick="onCalDateClick('${ds}')"><span class="cal-num">${day}</span>${hol ? `<span class="holiday-label">${hol}</span>` : ''}${shHtml}${evHtml}</div>`;
       }
       document.getElementById('calGrid').innerHTML = html;
 
       const sel = state.calSelectedDate;
       const selShift = shiftMap[sel];
-      document.getElementById('calSelDateTitle').textContent = formatDateTW(sel);
+      document.getElementById('calSelDateTitle').textContent = formatDateTW(sel) + (TW_HOLIDAYS[sel] ? ` · ${TW_HOLIDAYS[sel]}放假` : '');
       document.getElementById('calSelShiftBadge').innerHTML = selShift === '上班'
         ? '<span class="shift-badge work" style="font-size:12px; padding:3px 10px;">💼 上班</span>'
         : (selShift === 'OFF' ? '<span class="shift-badge off" style="font-size:12px; padding:3px 10px;">🌿 OFF</span>' : '<span class="list-sub">未排班</span>');
@@ -1279,7 +1429,7 @@
             <div class="upcoming-item">
               <div>
                 <div class="upcoming-meta">${e.event_time || '全天'} · ${esc(e.category)}</div>
-                <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>
+                <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${locHtml(e)}
               </div>
               <div class="item-actions">
                 <button class="icon-btn edit" onclick="openEditEvent(${e.id})">✎</button>
@@ -1297,7 +1447,7 @@
               <div class="upcoming-item">
                 <div>
                   <div class="upcoming-meta">${tag} · ${formatDateTW(e.event_date)} ${e.event_time || ''}</div>
-                  <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>
+                  <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${locHtml(e)}
                 </div>
                 <div class="item-actions">
                   <button class="icon-btn edit" onclick="openEditEvent(${e.id})">✎</button>
@@ -1326,18 +1476,28 @@
       }
     }
 
+    // 地點：點了會開 Google 地圖
+    function locHtml(e) {
+      if (!e.location) return '';
+      const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.location);
+      return `<a class="ev-loc" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 ${esc(e.location)}</a>`;
+    }
+
     async function addCalendarEvent() {
       const title = document.getElementById('evTitle').value.trim();
       const category = document.getElementById('evCategory').value;
       const event_time = document.getElementById('evTime').value || '';
+      const location = document.getElementById('evLocation').value.trim();
       if (!title) return showToast('請輸入行程內容');
-      const { data } = await sb.from('joan_events').insert({ event_date: state.calSelectedDate, event_time, category, title }).select().single();
+      const { data, error } = await sb.from('joan_events').insert({ event_date: state.calSelectedDate, event_time, category, title, location }).select().single();
+      if (error) { console.error(error); return showToast('新增失敗，請檢查網路後再試一次'); }
       if (data) {
         state.events.push(data);
         state.events.sort((a, b) => a.event_date.localeCompare(b.event_date) || (a.event_time || '').localeCompare(b.event_time || ''));
       }
       document.getElementById('evTitle').value = '';
       document.getElementById('evTime').value = '';
+      document.getElementById('evLocation').value = '';
       renderAll();
       showToast('已加入行程 📅');
     }
@@ -1412,6 +1572,7 @@
       document.getElementById('finInc').textContent = `$${inc.toLocaleString()}`;
       document.getElementById('finBal').textContent = `$${(inc - exp).toLocaleString()}`;
       document.getElementById('finCount').textContent = `${list.length} 筆`;
+      renderFinanceReport(m);
 
       const curM = state.today.slice(0, 7);
       const curList = state.finance.filter(f => f.tx_date && f.tx_date.startsWith(curM));
@@ -1436,6 +1597,61 @@
               </div>
             </div>`).join('')
         : '<div class="list-sub">這個月還沒有記帳紀錄</div>';
+    }
+
+    // 等第標準和 LINE 機器人一樣
+    function financeGrade(inc, exp) {
+      if (!inc && !exp) return { grade: '—', rate: null, comment: '這個月還沒有記帳紀錄' };
+      if (!inc) return { grade: '—', rate: null, comment: '這個月沒有記收入，只看支出喔' };
+      const rate = (inc - exp) / inc;
+      if (rate >= 0.3) return { grade: 'A+', rate, comment: '存錢高手！存下三成以上 🌸' };
+      if (rate >= 0.2) return { grade: 'A', rate, comment: '很棒，存下兩成以上 ✨' };
+      if (rate >= 0.1) return { grade: 'B', rate, comment: '穩穩的，有存到錢 👍' };
+      if (rate >= 0) return { grade: 'C', rate, comment: '剛好打平，下個月再多存一點' };
+      return { grade: 'D', rate, comment: '這個月花超過收入了，看看哪一類可以省' };
+    }
+
+    function renderFinanceReport(m) {
+      const money = n => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString()}`;
+      const sumOf = (arr, t) => arr.filter(f => f.tx_type === t).reduce((s, f) => s + Number(f.amount || 0), 0);
+      const list = state.finance.filter(f => f.tx_date && f.tx_date.startsWith(m));
+      const [y, mo] = m.split('-').map(Number);
+      const pm = mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, '0')}`;
+      const inc = sumOf(list, 'income'), exp = sumOf(list, 'expense');
+      const prevExp = sumOf(state.finance.filter(f => f.tx_date && f.tx_date.startsWith(pm)), 'expense');
+      const g = financeGrade(inc, exp);
+      const isCur = m === state.today.slice(0, 7);
+
+      document.getElementById('reportTitle').textContent = `📋 ${y}年${mo}月 收支成績單${isCur ? '（累積中）' : ''}`;
+      const gEl = document.getElementById('reportGrade');
+      gEl.textContent = g.grade; gEl.classList.toggle('bad', g.grade === 'D');
+      document.getElementById('reportRate').textContent = g.rate === null ? '儲蓄率 —' : `儲蓄率 ${Math.round(g.rate * 100)}%`;
+      document.getElementById('reportComment').textContent = g.comment;
+
+      let cmp = '';
+      if (prevExp) {
+        const d = exp - prevExp, pct = Math.round(Math.abs(d) / prevExp * 100);
+        cmp = d > 0 ? `支出比上個月多 ${money(d)}（+${pct}%）` : d < 0 ? `支出比上個月少 ${money(-d)}（−${pct}%）👏` : '支出和上個月持平';
+      }
+      document.getElementById('reportCompare').textContent = cmp;
+
+      const cats = {};
+      list.filter(f => f.tx_type === 'expense').forEach(f => { const c = f.category || '其他'; cats[c] = (cats[c] || 0) + Number(f.amount || 0); });
+      const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      document.getElementById('reportCats').innerHTML = top.length
+        ? '<div class="list-sub" style="margin-top:12px;">花最多的分類</div>' + top.map(([c, a]) => {
+            const pct = Math.round(a / exp * 100);
+            return `<div class="report-cat"><div class="report-cat-row"><span>${esc(c)}</span><span>${money(a)}（${pct}%）</span></div>
+              <div class="report-bar"><div style="width:${Math.max(2, pct)}%"></div></div></div>`;
+          }).join('')
+        : '';
+
+      const big = list.filter(f => f.tx_type === 'expense').sort((a, b) => Number(b.amount) - Number(a.amount))[0];
+      const dim = new Date(y, mo, 0).getDate();
+      const days = new Set(list.map(f => f.tx_date)).size;
+      document.getElementById('reportInfo').innerHTML =
+        (big ? `最大一筆：${esc(big.title || big.category)} ${money(Number(big.amount))}<br>` : '')
+        + `記帳 ${days} / ${dim} 天，共 ${list.length} 筆`;
     }
 
     function renderYarn() {
@@ -1487,32 +1703,85 @@
     }
 
     // ================= 圖表 =================
-    function renderCharts() {
-      const wLogs = state.dailyLogs.filter(l => l.weight != null).sort((a, b) => a.log_date.localeCompare(b.log_date));
-      const wCtx = document.getElementById('weightChart').getContext('2d');
-      if (weightChartInst) weightChartInst.destroy();
-      weightChartInst = new Chart(wCtx, {
+    function setWeightPeriod(v) { state.weightPeriod = v; renderWeightChart(); }
+
+    // 總覽的體重趨勢：每日＝每一筆紀錄、每週／每月＝那段期間的平均
+    function renderWeightChart() {
+      const period = state.weightPeriod;
+      const goalW = Number(state.profile.final_goal_weight) || null;
+      document.querySelectorAll('[data-wperiod]').forEach(b => b.classList.toggle('active', b.dataset.wperiod === period));
+      let pts;
+      if (period === 'day') {
+        pts = state.dailyLogs.filter(l => l.weight != null && Number(l.weight) > 0).sort((a, b) => a.log_date.localeCompare(b.log_date))
+          .map(l => ({ label: l.log_date.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/'), title: formatDateTW(l.log_date), v: Number(l.weight) }));
+      } else {
+        pts = computeTrend('weight', period).buckets.map(b => ({ label: b.label, title: b.title, v: b.value }));
+      }
+      document.getElementById('weightChartSub').textContent =
+        { day: '每一次量的體重 (kg)', week: '每週平均體重 (kg) · 最近 12 週', month: '每月平均體重 (kg) · 最近 12 個月' }[period]
+        + (goalW ? ` · 虛線＝最終目標 ${goalW} kg` : '');
+      if (weightChartInst) { weightChartInst.destroy(); weightChartInst = null; }
+      const empty = !pts.some(p => p.v != null);
+      document.getElementById('weightChartBox').classList.toggle('hidden', empty);
+      document.getElementById('weightChartEmpty').classList.toggle('hidden', !empty);
+      if (empty) return;
+      const line = '#C2909C';
+      weightChartInst = new Chart(document.getElementById('weightChart').getContext('2d'), {
         type: 'line',
         data: {
-          labels: wLogs.map(l => l.log_date.slice(5)),
+          labels: pts.map(p => p.label),
           datasets: [{
-            label: '體重 (kg)',
-            data: wLogs.map(l => l.weight),
-            borderColor: '#D98FA0',
-            backgroundColor: 'rgba(242, 194, 204, 0.4)',
-            pointBackgroundColor: '#FFFFFF',
-            pointBorderColor: '#D98FA0',
-            fill: true, tension: 0.3, pointRadius: 3.5
-          }]
+            label: '體重', data: pts.map(p => p.v),
+            borderColor: line, borderWidth: 2, backgroundColor: 'rgba(242, 194, 204, 0.35)', fill: true,
+            pointBackgroundColor: '#FFFFFF', pointBorderColor: line, pointBorderWidth: 1.5,
+            pointRadius: period === 'day' ? 3.5 : 4.5, pointHoverRadius: 6,
+            cubicInterpolationMode: 'monotone', spanGaps: true
+          }].concat(goalW ? [{
+            label: '最終目標', data: pts.map(() => goalW),
+            borderColor: '#9A848B', borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 0, fill: false
+          }] : [])
         },
         options: {
-          plugins: { legend: { display: false } },
+          responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: { displayColors: false, callbacks: {
+              title: items => pts[items[0].dataIndex].title,
+              label: i => i.datasetIndex === 0 ? `${period === 'day' ? '體重' : '平均體重'}：${i.raw} kg` : `最終目標：${i.raw} kg`
+            } }
+          },
           scales: {
-            x: { ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
-            y: { suggestedMin: 63, suggestedMax: 70, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } }
+            x: { ticks: { color: '#9A848B', maxRotation: 0, autoSkip: true, maxTicksLimit: period === 'day' ? 7 : 12 }, grid: { display: false } },
+            y: { grace: '10%', ticks: { color: '#9A848B', maxTicksLimit: 6 }, grid: { color: '#F8EDF0' } }
           }
         }
       });
+    }
+
+    // 體脂：顯示最新一次、和上一次比較，這個月還沒量就提醒
+    function renderBodyFat() {
+      const fats = state.dailyLogs.filter(l => l.body_fat != null && Number(l.body_fat) > 0).sort((a, b) => b.log_date.localeCompare(a.log_date));
+      const last = fats[0], prev = fats[1];
+      document.getElementById('hLatestFat').textContent = last ? `${last.body_fat}%` : '—';
+      document.getElementById('hLatestFatDate').textContent = last ? formatDateTW(last.log_date) : '還沒有紀錄';
+      if (last && prev) {
+        const d = Math.round((last.body_fat - prev.body_fat) * 10) / 10;
+        document.getElementById('hFatDiff').textContent = d === 0 ? '持平' : `${d > 0 ? '+' : '−'}${Math.abs(d)}%`;
+        document.getElementById('hFatPrev').textContent = `上次 ${prev.body_fat}%（${formatDateTW(prev.log_date)}）`;
+      } else {
+        document.getElementById('hFatDiff').textContent = '—';
+        document.getElementById('hFatPrev').textContent = last ? '下次量完就能比較' : '';
+      }
+      const thisMonth = state.today.slice(0, 7);
+      document.getElementById('fatReminder').textContent = last && last.log_date.slice(0, 7) === thisMonth
+        ? `✓ 這個月量過了，下次 ${Number(thisMonth.slice(5)) % 12 + 1} 月再量就好`
+        : '⏰ 這個月還沒量體脂，記得量一次喔（LINE 也可以傳「體脂 28.5」）';
+    }
+
+    function renderCharts() {
+      renderWeightChart();
+      renderBodyFat();
       renderBabyChart();
       renderTrend();
     }
@@ -1522,6 +1791,7 @@
     // sum：每週、每月看總計，其餘看每日平均
     const TREND_METRICS = {
       weight:   { name: '體重', unit: 'kg', field: 'weight', digits: 1, zeroIsEmpty: true },
+      bodyfat:  { name: '體脂', unit: '%', field: 'body_fat', digits: 1, zeroIsEmpty: true },
       kcal:     { name: '熱量', unit: 'kcal', field: 'total_kcal', digits: 0, zeroIsEmpty: true, skipToday: true, goal: p => p.kcal_limit, goalText: '上限' },
       protein:  { name: '蛋白質', unit: 'g', field: 'total_protein', digits: 1, zeroIsEmpty: true, skipToday: true, goal: p => p.protein_goal, goalText: '目標' },
       water:    { name: '喝水', unit: 'ml', field: 'water_ml', digits: 0, zeroIsEmpty: true, skipToday: true, goal: p => p.water_goal, goalText: '目標' },
@@ -1615,7 +1885,7 @@
         label: c.name,
         data: t.buckets.map(b => b.value),
         borderColor: line, borderWidth: 2,
-        backgroundColor: 'rgba(242, 194, 204, 0.28)', fill: state.trendMetric !== 'weight',
+        backgroundColor: 'rgba(242, 194, 204, 0.28)', fill: !['weight', 'bodyfat'].includes(state.trendMetric),
         pointBackgroundColor: line, pointBorderColor: '#FFFFFF', pointBorderWidth: 1.5,
         pointRadius: period === 'day' ? 3.5 : 4.5, pointHoverRadius: 6,
         cubicInterpolationMode: 'monotone', spanGaps: true,
@@ -1623,7 +1893,7 @@
       }];
       if (goal) datasets.push({
         label: c.goalText, data: t.buckets.map(() => goal),
-        borderColor: '#8E7177', borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 0, fill: false
+        borderColor: '#9A848B', borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 0, fill: false
       });
       trendChartInst = new Chart(document.getElementById('trendChart').getContext('2d'), {
         type: 'line',
@@ -1642,8 +1912,8 @@
             }
           },
           scales: {
-            x: { ticks: { color: '#8E7177', maxRotation: 0, autoSkip: true, maxTicksLimit: period === 'day' ? 6 : 12 }, grid: { display: false } },
-            y: { beginAtZero: state.trendMetric !== 'weight', grace: state.trendMetric === 'weight' ? '15%' : '5%', ticks: { color: '#8E7177', maxTicksLimit: 6 }, grid: { color: '#FCEBF0' } }
+            x: { ticks: { color: '#9A848B', maxRotation: 0, autoSkip: true, maxTicksLimit: period === 'day' ? 6 : 12 }, grid: { display: false } },
+            y: { beginAtZero: !['weight', 'bodyfat'].includes(state.trendMetric), grace: ['weight', 'bodyfat'].includes(state.trendMetric) ? '15%' : '5%', ticks: { color: '#9A848B', maxTicksLimit: 6 }, grid: { color: '#F8EDF0' } }
           }
         }
       });
@@ -1666,21 +1936,21 @@
         type: 'line',
         data: {
           datasets: [
-            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E5B8C3', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#F2C2CC', borderDash: [4, 4], pointRadius: 0 },
-            { label: 'P3',  data: months.map((m, i) => ({ x: m, y: p3[i] })),  borderColor: '#F5DAE0', borderDash: [4, 4], pointRadius: 0 },
-            { label: BABY_NAME, data: pts, borderColor: '#D98FA0', backgroundColor: '#F2C2CC', pointBorderColor: '#5C4549', pointRadius: 5.5, showLine: true }
+            { label: 'P97', data: months.map((m, i) => ({ x: m, y: p97[i] })), borderColor: '#E3CDD3', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P50', data: months.map((m, i) => ({ x: m, y: p50[i] })), borderColor: '#EFD3DA', borderDash: [4, 4], pointRadius: 0 },
+            { label: 'P3',  data: months.map((m, i) => ({ x: m, y: p3[i] })),  borderColor: '#F4E5E9', borderDash: [4, 4], pointRadius: 0 },
+            { label: BABY_NAME, data: pts, borderColor: '#C2909C', backgroundColor: '#EFD3DA', pointBorderColor: '#5E4950', pointRadius: 5.5, showLine: true }
           ]
         },
         options: {
-          plugins: { legend: { labels: { color: '#8E7177' } } },
+          plugins: { legend: { labels: { color: '#9A848B' } } },
           scales: {
-            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#8E7177' }, ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' } },
+            x: { type: 'linear', min: 12, max: 36, title: { display: true, text: '月齡', color: '#9A848B' }, ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' } },
             y: {
               min: isWeight ? 7 : 68,
               max: isWeight ? 20 : 108,
-              title: { display: true, text: isWeight ? 'kg' : 'cm', color: '#8E7177' },
-              ticks: { color: '#8E7177' }, grid: { color: '#FCEBF0' }
+              title: { display: true, text: isWeight ? 'kg' : 'cm', color: '#9A848B' },
+              ticks: { color: '#9A848B' }, grid: { color: '#F8EDF0' }
             }
           }
         }
@@ -1710,7 +1980,7 @@
     function openDayModal(dateStr) {
       state.openModalDate = dateStr;
       const log = state.dailyLogs.find(l => l.log_date === dateStr) || {};
-      const meals = state.allMeals.filter(m => m.log_date === dateStr);
+      const meals = sortMeals(state.allMeals.filter(m => m.log_date === dateStr));
       const wks = state.workouts.filter(w => w.log_date === dateStr);
 
       document.getElementById('modalDateTitle').textContent = `📋 ${formatDateTW(dateStr)} 明細`;
@@ -1736,7 +2006,7 @@
         ? meals.map(m => `
             <div class="list-item">
               <div>
-                <div class="list-main"><span class="tag" style="margin-right:6px;">${esc(m.meal_type)}</span>${esc(m.content)}</div>
+                <div class="list-main"><span class="tag" style="margin-right:6px;">${mealLabel(m.meal_type)}</span>${esc(m.content)}</div>
                 <div class="list-sub" style="margin-top:2px;">${m.kcal} kcal · 蛋白質 ${m.protein} g</div>
               </div>
               <div class="item-actions">
@@ -1769,7 +2039,8 @@
     function openEditMeal(id) {
       const m = state.allMeals.find(x => x.id === id);
       if (!m) return;
-      const opts = ['早餐','午餐','晚餐','點心','宵夜'].map(t => `<option value="${t}" ${m.meal_type===t?'selected':''}>${t}</option>`).join('');
+      const cur = m.meal_type === '宵夜' ? '點心' : m.meal_type;
+      const opts = ['早餐','午餐','晚餐','點心'].map(t => `<option value="${t}" ${cur===t?'selected':''}>${mealLabel(t)}</option>`).join('');
       openEditModal('✎ 編輯餐點', `
         <div class="form-row"><select id="edMType" style="max-width:110px;">${opts}</select><input id="edMContent" value="${esc(m.content)}" /></div>
         <div class="form-row"><input type="number" id="edMKcal" value="${m.kcal}" placeholder="熱量" /><input type="number" step="0.1" id="edMPro" value="${m.protein}" placeholder="蛋白質" /></div>
@@ -1832,6 +2103,7 @@
       openEditModal('✎ 編輯行程', `
         <div class="form-row"><input type="date" id="edEDate" value="${e.event_date}" /><input type="time" id="edETime" value="${e.event_time || ''}" style="max-width:130px;" /></div>
         <div class="form-row"><select id="edECat" style="max-width:125px;">${cats}</select><input id="edETitle" value="${esc(e.title)}" /></div>
+        <div class="form-row"><input id="edELoc" value="${esc(e.location || '')}" placeholder="📍 地點（選填）" /></div>
       `, { type: 'event', id });
     }
 
@@ -1895,7 +2167,8 @@
           event_date: document.getElementById('edEDate').value,
           event_time: document.getElementById('edETime').value || '',
           category: document.getElementById('edECat').value,
-          title: document.getElementById('edETitle').value.trim()
+          title: document.getElementById('edETitle').value.trim(),
+          location: document.getElementById('edELoc').value.trim()
         };
         await sb.from('joan_events').update(patch).eq('id', ctx.id);
         Object.assign(state.events.find(x => x.id === ctx.id), patch);
@@ -1925,6 +2198,14 @@
       await upsertDailyLog(state.today, { weight: val });
       document.getElementById('inputWeight').value = '';
       showToast(`已紀錄體重 ${val} kg`);
+    }
+
+    async function saveBodyFat() {
+      const val = parseFloat(document.getElementById('inputBodyFat').value);
+      if (!(val > 0 && val < 70)) return showToast('請輸入體脂率，例如 28.5');
+      await upsertDailyLog(state.today, { body_fat: val });
+      document.getElementById('inputBodyFat').value = '';
+      showToast(`已紀錄體脂 ${val}%`);
     }
 
     async function saveDailyActivity() {
@@ -2025,11 +2306,13 @@
       const kcal = parseInt(document.getElementById('mealKcal').value || 0, 10);
       const protein = parseFloat(document.getElementById('mealProtein').value || 0);
       if (!content) return showToast('請輸入餐點內容');
-      const { data } = await sb.from('joan_meals').insert({ log_date: state.today, meal_type, content, kcal, protein }).select().single();
-      if (data) state.allMeals.push(data);
+      const log_date = state.mealDate || state.today;
+      const { data, error } = await sb.from('joan_meals').insert({ log_date, meal_type, content, kcal, protein }).select().single();
+      if (error || !data) { console.error(error); return showToast('新增失敗，請檢查網路後再試一次'); }
+      state.allMeals.push(data);
       ['mealContent', 'mealKcal', 'mealProtein'].forEach(id => document.getElementById(id).value = '');
-      await syncDateMealTotals(state.today);
-      showToast('已新增餐點');
+      await syncDateMealTotals(log_date);
+      showToast(log_date === state.today ? '已新增餐點' : `已補登到 ${formatDateTW(log_date)}`);
     }
 
     async function deleteMeal(id) {
