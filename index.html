@@ -477,7 +477,7 @@
               <input type="text" id="evTitle" placeholder="輸入行程（例：姊妹聚餐、帶栗子出門、老公生日）" />
             </div>
             <div class="form-row">
-              <input type="text" id="evLocation" placeholder="📍 地點（選填，例：桃園海底撈龍岡店）" />
+              <input type="text" id="evLocation" placeholder="📍 地點（選填，店名或 Google 地圖分享連結）" />
             </div>
             <button class="btn" style="width:100%;" onclick="addCalendarEvent()">+ 加入這天行程</button>
           </div>
@@ -1487,8 +1487,11 @@
     // 地點：點了會開 Google 地圖
     function locHtml(e) {
       if (!e.location) return '';
-      const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.location);
-      return `<a class="ev-loc" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 ${esc(e.location)}</a>`;
+      // 貼的是 Google 地圖分享連結（https://maps.app.goo.gl/…）就直接開那個連結
+      const link = (e.location.match(/https?:\/\/\S+/) || [])[0];
+      const url = link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.location);
+      const label = link ? (e.location.replace(link, '').trim() || '開啟地圖') : e.location;
+      return `<a class="ev-loc" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 ${esc(label)}</a>`;
     }
 
     async function addCalendarEvent() {
