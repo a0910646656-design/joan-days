@@ -255,6 +255,75 @@
     .nav-item .ni.on, .nav-item.active .ni.off { display: none; }
     .nav-item.active .ni.on { display: block; }
 
+
+    /* ===== v8：行程備註／停車、待辦、生理期、栗子尺寸備註 ===== */
+    .ev-note { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: pre-wrap; }
+    .ev-park { margin-left: 10px; }
+    .cal-todo { width: 100%; box-sizing: border-box; font-size: 10px; color: var(--accent); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; text-align: left; padding: 1px 1px; }
+    .cal-todo::before { content: ''; display: inline-block; width: 7px; height: 7px; border: 1.4px solid var(--accent); border-radius: 2.5px; margin-right: 3px; vertical-align: -1px; box-sizing: border-box; }
+    .td-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px dashed var(--border); }
+    .td-item:last-child { border-bottom: none; }
+    .td-ck { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.8px solid var(--accent); background: #FFF; color: #FFF; font-size: 13px; font-weight: 800; cursor: pointer; padding: 0; margin-top: 1px; line-height: 1; }
+    .td-ck.on { background: var(--accent); }
+    .td-main { flex: 1; min-width: 0; cursor: pointer; }
+    .td-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .td-item.done .td-title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+    .td-pri { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--accent); }
+    .td-pri.p3 { background: #C98585; } .td-pri.p1 { background: #DCCDD1; }
+    .td-note { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: pre-wrap; }
+    .td-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+    .td-due { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .td-due.soon { color: var(--accent); } .td-due.today { color: #FFF; background: var(--accent); border-radius: 99px; padding: 1px 8px; } .td-due.late { color: #FFF; background: #C98585; border-radius: 99px; padding: 1px 8px; }
+    .td-st { font-size: 11px; font-weight: 700; border: 1px solid var(--primary); background: var(--bg); color: var(--muted); border-radius: 99px; padding: 2px 9px; cursor: pointer; }
+    .td-st.ing { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+    .undo-toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); background: var(--text); color: #FFF; border-radius: 99px; padding: 8px 8px 8px 18px; font-size: 13px; display: flex; gap: 12px; align-items: center; z-index: 90; opacity: 0; pointer-events: none; transition: all .2s; }
+    .undo-toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+    .undo-toast button { background: var(--primary); color: var(--text); border: none; border-radius: 99px; padding: 4px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .size-note { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .size-note div { background: var(--soft); border-radius: 12px; padding: 8px 12px; font-size: 13px; }
+    .size-note b { color: var(--accent); margin-right: 6px; }
+    .note-in { width: 100%; }
+    .pr-main { display: flex; flex-direction: column; align-items: center; }
+    .pr-wrap { width: 100%; max-width: 300px; }
+    .pr-ring { width: 100%; height: auto; display: block; }
+    .pr-ring .pr-b { font-size: 58px; font-weight: 300; fill: var(--text); } .pr-ring .pr-s { font-size: 14px; fill: var(--muted); }
+    .pr-ring .pr-num { font-size: 9.5px; fill: #C4B0B6; } .pr-ring .pr-today { font-size: 11px; font-weight: 700; fill: #8E6470; }
+    .pr-fl { display: inline-block; vertical-align: -3px; flex: none; }
+    .pr-next { margin: 6px 0 14px; font-size: 15px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .pr-btns { display: flex; gap: 10px; width: 100%; } .pr-btns .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px; font-size: 14px; }
+    .pr-btns .btn.pr-go { background: #C98E9A; }
+    .pr-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pr-day { border: 1.5px solid #F0D9DF; background: #FDF6F8; border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; color: var(--text); font: inherit; }
+    .pr-day b { font-size: 15px; color: #8E5E6A; } .pr-day span { font-size: 12px; color: var(--muted); }
+    .pr-reg { margin: 12px 0 0; font-size: 13px; background: var(--soft); border-radius: 12px; padding: 10px 12px; line-height: 1.6; display: flex; gap: 8px; align-items: flex-start; }
+    .pr-reg svg { margin-top: 2px; }
+    .pa-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pa-s { background: #F7F1F3; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; } .pa-s.rose { background: #F8E7EB; }
+    .pa-s span { font-size: 12px; color: var(--muted); font-weight: 600; } .pa-s b { font-size: 30px; font-weight: 600; line-height: 1.15; color: #8E6470; } .pa-s.rose b { color: #B0707E; }
+    .pa-s b small { font-size: 14px; font-weight: 500; margin-left: 3px; } .pa-s em { font-style: normal; font-size: 12px; color: var(--muted); }
+    .pa-next { display: flex; align-items: center; gap: 12px; margin-top: 10px; border: 1.5px dashed #E6BFC8; border-radius: 14px; padding: 10px 14px; }
+    .pa-next div { flex: 1; display: flex; flex-direction: column; } .pa-next span { font-size: 12px; color: var(--muted); } .pa-next b { font-size: 16px; }
+    .pa-next i { font-style: normal; background: #C98E9A; color: #FFF; border-radius: 99px; padding: 3px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .pt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin: 10px 0 8px; align-items: center; }
+    .pt-legend span { display: inline-flex; align-items: center; gap: 5px; } .pt-legend i { width: 16px; height: 8px; border-radius: 4px; display: inline-block; } .pt-legend i.dash { border: 1.5px dashed #E0AEB9; height: 6px; }
+    .pt-yrw { margin-left: auto; position: relative; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--soft); border-radius: 12px; padding: 3px 10px; line-height: 1.4; }
+    .pt-yrw select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; appearance: none; border: 0; padding: 0; }
+    .pt-box { position: relative; display: flex; gap: 8px; }
+    .pt-scroll { flex: 1; min-width: 0; max-height: 396px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+    .pt-scroll.end { -webkit-mask-image: none; mask-image: none; } .pt-scroll::-webkit-scrollbar { display: none; }
+    .pt-track { width: 8px; flex: none; border-radius: 4px; background: #F6EEF0; position: relative; touch-action: none; cursor: pointer; margin: 4px 0; }
+    .pt-track::before { content: ''; position: absolute; inset: 0 -10px; }
+    .pt-thumb { position: absolute; left: 0; right: 0; border-radius: 4px; background: #EBD3DA; min-height: 28px; touch-action: none; cursor: grab; }
+    .pt-row { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px dashed var(--border); cursor: pointer; } .pt-row:last-child { border-bottom: 0; }
+    .pt-m { width: 46px; flex: none; display: flex; flex-direction: column; } .pt-m b { font-size: 16px; } .pt-m span { font-size: 12px; color: var(--muted); }
+    .pt-mid { flex: 1; min-width: 0; }
+    .pt-bar { position: relative; height: 12px; border-radius: 6px; background: #F7F1F3; }
+    .pt-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; } .pt-c { background: #EBD5DB; } .pt-p { background: #C98E9A; }
+    .pt-e { border: 1.5px dashed #E0AEB9; background: transparent !important; }
+    .pt-sub { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pt-w { border-radius: 8px; padding: 0 7px; font-size: 12px; font-weight: 700; } .pt-w.up { background: #F6E1E6; color: #A45F6E; } .pt-w.dn { background: #E3F0E8; color: #4A825E; }
+    .pt-note { background: #F6EEE6; color: #8A6E5A; border-radius: 8px; padding: 0 7px; }
+    .pt-n { width: 58px; flex: none; text-align: right; display: flex; flex-direction: column; } .pt-n b { font-size: 20px; font-weight: 600; } .pt-n span { font-size: 11px; color: var(--muted); }
     .hidden { display: none !important; }
     .toast {
       position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
@@ -316,6 +385,15 @@
           <button class="link-btn" onclick="switchTab('calendar')">行事曆 ›</button>
         </div>
         <div id="homeUpcomingEvents"></div>
+      </div>
+
+      <!-- 待辦提醒 -->
+      <div class="card hidden" id="homeTodoCard">
+        <div class="card-header">
+          <h2 class="card-title">✏️ 待辦提醒</h2>
+          <button class="link-btn" onclick="switchTab('calendar'); switchCalSub('todo');">全部 ›</button>
+        </div>
+        <div id="homeTodos"></div>
       </div>
 
       <!-- 疫苗提醒橫幅 -->
@@ -414,6 +492,7 @@
       <div class="pill-tabs">
         <button class="pill-tab active" data-csub="month" onclick="switchCalSub('month')">月曆</button>
         <button class="pill-tab" data-csub="upcoming" onclick="switchCalSub('upcoming')">近期清單</button>
+        <button class="pill-tab" data-csub="todo" onclick="switchCalSub('todo')">待辦</button>
         <button class="pill-tab" data-csub="shift" onclick="switchCalSub('shift')">快速排班</button>
       </div>
 
@@ -479,8 +558,34 @@
             <div class="form-row">
               <input type="text" id="evLocation" placeholder="📍 地點（選填，店名或 Google 地圖分享連結）" />
             </div>
+            <div class="form-row">
+              <input type="text" id="evParking" placeholder="🅿️ 停車位置（選填，貼 Google 地圖連結或寫停車場名稱）" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="evNote" placeholder="📝 備註（選填，例：要帶的東西、訂位人）" />
+            </div>
             <button class="btn" style="width:100%;" onclick="addCalendarEvent()">+ 加入這天行程</button>
           </div>
+        </div>
+      </div>
+
+      <!-- 待辦子頁 -->
+      <div id="cal-todo-wrap" class="hidden">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">✏️ 新增待辦</h3>
+          <div class="form-row"><input type="text" id="tdTitle" placeholder="要做的事（例：繳保險費、幫栗子報名課程）" /></div>
+          <div class="list-sub" style="margin:0 0 4px;">期限（選填）・優先順序</div>
+          <div class="form-row">
+            <input type="date" id="tdDue" title="期限（選填）" />
+            <select id="tdPri" style="max-width:120px;"><option value="高">🔴 高優先</option><option value="中" selected>🟣 中優先</option><option value="低">⚪ 低優先</option></select>
+          </div>
+          <div class="form-row"><input type="text" id="tdNote" placeholder="備註（選填）" /></div>
+          <button class="btn" style="width:100%;" onclick="addTodo()">+ 加入待辦</button>
+          <div class="list-sub" style="margin-top:8px;">期限不填也可以；有期限的待辦會出現在月曆上</div>
+        </div>
+        <div class="card">
+          <div class="pill-tabs" id="todoFilters" style="margin-bottom:6px;"></div>
+          <div id="todoList"></div>
         </div>
       </div>
 
@@ -504,6 +609,7 @@
         <button class="pill-tab active" data-sub="overview" onclick="switchHealthSub('overview')">總覽</button>
         <button class="pill-tab" data-sub="meals" onclick="switchHealthSub('meals')">飲食紀錄</button>
         <button class="pill-tab" data-sub="daily" onclick="switchHealthSub('daily')">每日紀錄</button>
+        <button class="pill-tab" data-sub="period" onclick="switchHealthSub('period')">生理期</button>
         <button class="pill-tab" data-sub="trend" onclick="switchHealthSub('trend')">曲線分析</button>
       </div>
 
@@ -666,6 +772,9 @@
         </div>
       </div>
 
+      <!-- 健康子頁：生理期 -->
+      <div id="health-period" class="hidden"><div id="periodBody"></div></div>
+
       <!-- 健康子頁 4：曲線分析（每日／每週／每月） -->
       <div id="health-trend" class="hidden">
         <div class="card">
@@ -726,6 +835,7 @@
           <div class="stat-box"><div class="stat-label">頭圍</div><div class="stat-value" style="font-size:18px;" id="bLatestHead">--</div></div>
         </div>
         <div class="list-sub" id="bShoeTip">建議鞋長：測量時填腳長就會自動推估</div>
+        <div class="size-note" id="bSizeNote"></div>
       </div>
 
       <!-- 疫苗接種提醒 -->
@@ -755,10 +865,13 @@
           <input type="number" step="0.1" id="bRecH" placeholder="身高 (cm)" />
           <input type="number" step="0.1" id="bRecW" placeholder="體重 (kg)" />
         </div>
+        <div class="form-row"><input type="text" id="bRecSize" class="note-in" placeholder="👕 衣服尺寸備註（例：衣服 90、褲子 90、尿布 XL）" /></div>
         <div class="form-row">
           <input type="number" step="0.1" id="bRecHead" placeholder="頭圍 (cm，選填)" />
           <input type="number" step="0.1" id="bRecFoot" placeholder="腳長 (cm，選填)" />
         </div>
+        <div class="form-row"><input type="text" id="bRecShoe" class="note-in" placeholder="👟 鞋子備註（例：Nike 14cm、IFME 13.5）" /></div>
+        <div class="list-sub" style="margin:-4px 0 10px;">只改尺寸備註也可以，身高體重不用每次都填</div>
         <button class="btn" style="width:100%;" onclick="addBabyRecord()">儲存測量紀錄</button>
       </div>
 
@@ -1036,7 +1149,7 @@
       setHistoryPreset('thisMonth', false);
 
       try {
-        const [pRes, dRes, mRes, wRes, brRes, vRes, fRes, yRes, sRes, eRes, rRes] = await Promise.all([
+        const [pRes, dRes, mRes, wRes, brRes, vRes, fRes, yRes, sRes, eRes, rRes, tdRes, prRes] = await Promise.all([
           sb.from('joan_profile').select('*').eq('id', 1).single(),
           sb.from('joan_daily_logs').select('*').order('log_date', { ascending: true }),
           sb.from('joan_meals').select('*').order('id', { ascending: true }),
@@ -1047,7 +1160,9 @@
           sb.from('joan_yarn').select('*').order('rec_date', { ascending: false }).order('id', { ascending: false }),
           sb.from('joan_shifts').select('*'),
           sb.from('joan_events').select('*').order('event_date', { ascending: true }).order('event_time', { ascending: true }),
-          sb.from('joan_recurring').select('*').order('day_of_month', { ascending: true })
+          sb.from('joan_recurring').select('*').order('day_of_month', { ascending: true }),
+          sb.from('joan_todos').select('*').order('id', { ascending: true }),
+          sb.from('joan_periods').select('*').order('start_date', { ascending: true })
         ]);
         if (pRes.data) state.profile = pRes.data;
         if (dRes.data) state.dailyLogs = dRes.data;
@@ -1060,6 +1175,8 @@
         if (sRes.data) state.shifts = sRes.data;
         if (eRes.data) state.events = eRes.data;
         if (rRes.data) state.recurring = rRes.data;
+        if (tdRes.data) state.todos = tdRes.data;
+        if (prRes.data) state.periods = prRes.data;
         await postRecurringDue(); // 到期的固定支出補記
       } catch (err) {
         console.error(err);
@@ -1069,6 +1186,287 @@
       setBackfillDay(1);
     }
 
+
+    // ================= v8：待辦、生理期（設計和日日一樣，顏色用安日的霧粉色）=================
+    const jParse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const jYmd = d => getLocalDateStr(d);
+    const jAdd = (s, n) => { const d = jParse(s); d.setDate(d.getDate() + n); return jYmd(d); };
+    const jDiff = (a, b) => Math.round((jParse(b) - jParse(a)) / 86400000);
+    const jMd = s => { const d = jParse(s); return `${d.getMonth() + 1}/${d.getDate()}（${'日一二三四五六'[d.getDay()]}）`; };
+    const jMdS = s => { const d = jParse(s); return `${d.getMonth() + 1}/${d.getDate()}`; };
+
+    // ---------- 待辦 ----------
+    state.todos = []; state.todoFilter = 'open'; state.periods = [];
+    const TODO_PRI = { '高': 3, '中': 2, '低': 1 };
+    const TODO_STATUS = ['未開始', '進行中'];
+    function todoDue(t) {
+      if (!t.due_date) return '';
+      const d = jDiff(state.today, t.due_date);
+      const cls = d < 0 ? 'late' : d === 0 ? 'today' : d <= 3 ? 'soon' : '';
+      const txt = d < 0 ? `逾期 ${-d} 天` : d === 0 ? '今天' : d === 1 ? '明天' : jMdS(t.due_date);
+      return `<span class="td-due ${cls}">${txt}</span>`;
+    }
+    function todoSort(a, b) {
+      return (a.due_date || '9999').localeCompare(b.due_date || '9999') || (TODO_PRI[b.priority] || 2) - (TODO_PRI[a.priority] || 2) || a.id - b.id;
+    }
+    function todoItem(t) {
+      const done = t.status === '完成';
+      return `<div class="td-item ${done ? 'done' : ''}">
+        <button class="td-ck ${done ? 'on' : ''}" onclick="toggleTodoDone(${t.id})" aria-label="完成">${done ? '✓' : ''}</button>
+        <div class="td-main" onclick="openTodo(${t.id})">
+          <div class="td-title"><i class="td-pri p${TODO_PRI[t.priority] || 2}"></i>${esc(t.title)}</div>
+          ${t.note ? `<div class="td-note">${esc(t.note)}</div>` : ''}
+        </div>
+        <div class="td-side">${done ? `<span class="td-due">${t.done_at ? jMdS(getLocalDateStr(new Date(t.done_at))) + ' 完成' : '完成'}</span>` : todoDue(t)}
+          ${done ? '' : `<button class="td-st ${t.status === '進行中' ? 'ing' : ''}" onclick="cycleTodoStatus(${t.id})">${esc(t.status || '未開始')}</button>`}</div>
+      </div>`;
+    }
+    function renderTodos() {
+      const open = state.todos.filter(t => t.status !== '完成').sort(todoSort);
+      const week = jAdd(state.today, 7);
+      const counts = {
+        open: open.length,
+        late: open.filter(t => t.due_date && t.due_date < state.today).length,
+        today: open.filter(t => t.due_date === state.today).length,
+        week: open.filter(t => t.due_date && t.due_date >= state.today && t.due_date <= week).length,
+        nodate: open.filter(t => !t.due_date).length,
+        done: state.todos.filter(t => t.status === '完成').length
+      };
+      const names = { open: '全部', late: '逾期', today: '今天', week: '7 天內', nodate: '沒日期', done: '已完成' };
+      document.getElementById('todoFilters').innerHTML = Object.keys(names).filter(k => k === 'open' || k === 'done' || counts[k])
+        .map(k => `<button class="pill-tab ${state.todoFilter === k ? 'active' : ''}" onclick="state.todoFilter='${k}';renderTodos()">${names[k]}${k === 'done' ? '' : ` ${counts[k]}`}</button>`).join('');
+      const f = state.todoFilter;
+      const list = f === 'done' ? state.todos.filter(t => t.status === '完成').sort((a, b) => String(b.done_at || '').localeCompare(String(a.done_at || ''))).slice(0, 30)
+        : open.filter(t => f === 'open' || (f === 'late' && t.due_date && t.due_date < state.today) || (f === 'today' && t.due_date === state.today)
+          || (f === 'week' && t.due_date && t.due_date >= state.today && t.due_date <= week) || (f === 'nodate' && !t.due_date));
+      document.getElementById('todoList').innerHTML = list.length ? list.map(todoItem).join('')
+        : `<div class="list-sub" style="padding:14px 0; text-align:center;">${f === 'done' ? '還沒有完成的待辦' : '沒有待辦 🎀'}</div>`;
+      // 總覽卡片：逾期、今天、7 天內，最多 5 項
+      const soon = open.filter(t => t.due_date && t.due_date <= week).slice(0, 5);
+      const box = document.getElementById('homeTodoCard');
+      if (box) {
+        box.classList.toggle('hidden', !open.length);
+        document.getElementById('homeTodos').innerHTML = (soon.length ? soon : open.slice(0, 3)).map(todoItem).join('')
+          + (open.length > (soon.length || 3) ? `<div class="list-sub" style="margin-top:6px;">還有 ${open.length - (soon.length || 3)} 項</div>` : '');
+      }
+    }
+    async function addTodo() {
+      const title = document.getElementById('tdTitle').value.trim();
+      if (!title) return showToast('請輸入待辦內容');
+      const row = { title, due_date: document.getElementById('tdDue').value || null, priority: document.getElementById('tdPri').value,
+        note: document.getElementById('tdNote').value.trim() || null, status: '未開始' };
+      const { data, error } = await sb.from('joan_todos').insert(row).select().single();
+      if (error) { console.error(error); return showToast('新增失敗，請確認已執行最新 SQL'); }
+      state.todos.push(data);
+      ['tdTitle', 'tdDue', 'tdNote'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('tdPri').value = '中';
+      renderAll(); showToast('已加入待辦 ✓');
+    }
+    let todoUndo = null;
+    async function toggleTodoDone(id) {
+      const t = state.todos.find(x => x.id === id); if (!t) return;
+      const prev = { status: t.status, done_at: t.done_at };
+      const patch = t.status === '完成' ? { status: '未開始', done_at: null } : { status: '完成', done_at: new Date().toISOString() };
+      const { error } = await sb.from('joan_todos').update(patch).eq('id', id);
+      if (error) return showToast('更新失敗，請再試一次');
+      Object.assign(t, patch); renderAll();
+      if (patch.status === '完成') { todoUndo = { id, prev }; showUndoToast('完成了 ✓', undoTodo); }
+    }
+    async function undoTodo() {
+      if (!todoUndo) return; const { id, prev } = todoUndo; todoUndo = null;
+      await sb.from('joan_todos').update(prev).eq('id', id);
+      Object.assign(state.todos.find(x => x.id === id) || {}, prev); renderAll(); showToast('已復原');
+    }
+    async function cycleTodoStatus(id) {
+      const t = state.todos.find(x => x.id === id); if (!t) return;
+      const next = TODO_STATUS[(TODO_STATUS.indexOf(t.status || '未開始') + 1) % TODO_STATUS.length];
+      await sb.from('joan_todos').update({ status: next }).eq('id', id);
+      t.status = next; renderAll();
+    }
+    function openTodo(id) {
+      const t = state.todos.find(x => x.id === id); if (!t) return;
+      const pri = ['高', '中', '低'].map(p => `<option value="${p}" ${t.priority === p ? 'selected' : ''}>${p === '高' ? '🔴 高' : p === '中' ? '🟣 中' : '⚪ 低'}優先</option>`).join('');
+      openEditModal('✎ 編輯待辦', `
+        <div class="form-row"><input id="edTdTitle" value="${esc(t.title)}" placeholder="待辦內容" /></div>
+        <div class="form-row"><input type="date" id="edTdDue" value="${t.due_date || ''}" /><select id="edTdPri" style="max-width:130px;">${pri}</select></div>
+        <div class="form-row"><input id="edTdNote" value="${esc(t.note || '')}" placeholder="備註（選填）" /></div>
+        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteTodo(${t.id})">刪除這項待辦</button>
+      `, { type: 'todo', id });
+    }
+    async function deleteTodo(id) {
+      if (!confirm('確定要刪除這項待辦嗎？')) return;
+      await sb.from('joan_todos').delete().eq('id', id);
+      state.todos = state.todos.filter(t => t.id !== id); closeEditModal(); renderAll(); showToast('已刪除');
+    }
+    // 有「復原」按鈕的提示（5 秒）
+    function showUndoToast(msg, fn) {
+      let el = document.getElementById('undoToast');
+      if (!el) { el = document.createElement('div'); el.id = 'undoToast'; el.className = 'undo-toast'; document.body.appendChild(el); }
+      el.innerHTML = `<span>${esc(msg)}</span><button>復原</button>`;
+      el.querySelector('button').onclick = () => { el.classList.remove('show'); fn(); };
+      el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    // ---------- 生理期 ----------
+    const PR = { p: '#C98E9A', pl: '#F3DCE2', past: '#EBD5DB', track: '#F5EDEF', knob: '#8E6470', bg: '#FBF1F3', core: '#F4D98F' };
+    const PR_FLOWER = (c = PR.p, size = 18, core = PR.core) => `<svg class="pr-fl" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${[0,72,144,216,288].map(a => `<ellipse cx="12" cy="6.6" rx="3.6" ry="5" fill="${c}" transform="rotate(${a} 12 12)"/>`).join('')}<circle cx="12" cy="12" r="2.8" fill="${core}"/></svg>`;
+    const PR_OK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10" fill="#E3EFE7"/><path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="#5D9C79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const PR_WARN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10" fill="#F6E2E2"/><path d="M12 7v6" stroke="#B45A5A" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.4" fill="#B45A5A"/></svg>';
+    function periodStats(rows, today) {
+      const list = rows.slice().sort((a, b) => a.start_date.localeCompare(b.start_date));
+      const cycles = [];
+      for (let i = 1; i < list.length; i++) cycles.push({ from: list[i - 1].start_date, len: jDiff(list[i - 1].start_date, list[i].start_date) });
+      const recent = cycles.slice(-6), lens = recent.map(c => c.len);
+      const plens = list.slice(-6).filter(r => r.end_date).map(r => jDiff(r.start_date, r.end_date) + 1);
+      const avg = lens.length ? Math.round(lens.reduce((a, b) => a + b, 0) / lens.length) : 30;
+      const pavg = plens.length ? Math.round(plens.reduce((a, b) => a + b, 0) / plens.length) : 5;
+      const last = list[list.length - 1] || null;
+      const day = last ? jDiff(last.start_date, today) + 1 : null;
+      const next = last ? jAdd(last.start_date, avg) : null;
+      const ongoing = last && (!last.end_date ? jDiff(last.start_date, today) < 10 : today <= last.end_date) ? last : null;
+      const spread = lens.length >= 2 ? Math.max(...lens) - Math.min(...lens) : null;
+      return { list, cycles, recent, lens, plens, avg, pavg, last, day, next, ongoing, spread,
+        okLen: lens.every(l => l >= 21 && l <= 35), okP: plens.every(l => l >= 2 && l <= 7), toNext: next ? jDiff(today, next) : null };
+    }
+    function periodRing(st, today) {
+      const N = Math.max(st.avg, st.day || 0, 21), C = 160, R = 118, W = 20;
+      const ang = d => -Math.PI / 2 + (d - 1) / N * Math.PI * 2;
+      const P = (a, r) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+      const arc = (d1, d2, r) => { const a1 = ang(d1), a2 = ang(d2 + 1) - 0.0001, [x1, y1] = P(a1, r), [x2, y2] = P(a2, r);
+        return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${a2 - a1 > Math.PI ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+      const day = Math.min(st.day || 0, N), ticks = [], nums = [];
+      for (let d = 1; d <= N; d++) { const [x, y] = P(ang(d) + Math.PI / N, R - W / 2 - 9); ticks.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${d % 7 === 0 ? 2.2 : 1.3}" fill="${d < day ? '#D9B7C0' : '#E6DADD'}"/>`); }
+      [1, 7, 14, 21, 28].filter(d => d <= N).forEach(d => { const [x, y] = P(ang(d) + Math.PI / N, R - W / 2 - 22); nums.push(`<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" class="pr-num">${d}</text>`); });
+      const pEnd = Math.min(st.pavg, N), tA = ang(day || 1) + Math.PI / N, [tx, ty] = P(tA, R), [lx, ly] = P(tA, R + 30), [nx, ny] = P(-Math.PI / 2, R + 26);
+      const big = st.ongoing ? jDiff(st.ongoing.start_date, today) + 1 : (st.day || '—');
+      return `<svg viewBox="0 0 320 320" class="pr-ring" role="img" aria-label="週期第 ${st.day || '—'} 天">
+        <circle cx="${C}" cy="${C}" r="${R + W / 2 + 14}" fill="${PR.bg}"/>
+        <path d="${arc(1, N, R)}" fill="none" stroke="${PR.track}" stroke-width="${W}" stroke-linecap="round"/>
+        ${day > 1 ? `<path d="${arc(1, day - 1, R)}" fill="none" stroke="${PR.past}" stroke-width="${W}" stroke-linecap="round"/>` : ''}
+        <path d="${arc(1, pEnd, R)}" fill="none" stroke="${PR.p}" stroke-width="${W}" stroke-linecap="round"/>
+        <path d="${arc(N - 1, N, R)}" fill="none" stroke="${PR.pl}" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="2 5"/>
+        ${ticks.join('')}${nums.join('')}
+        <circle cx="${C}" cy="${C}" r="${R - W / 2 - 34}" fill="#FFFFFF" stroke="#F3E4E8" stroke-width="1.5"/>
+        <g transform="translate(${(nx - 11).toFixed(1)} ${(ny - 13).toFixed(1)})">${PR_FLOWER(PR.p, 22)}</g>
+        ${st.day ? `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="17" fill="#FFFFFF" opacity=".9"/>
+        <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="12.5" fill="${st.ongoing ? PR.p : PR.knob}" stroke="#fff" stroke-width="3"/>
+        <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" class="pr-today">今天</text>` : ''}
+        <text x="${C}" y="${C - 30}" text-anchor="middle" class="pr-s">${st.ongoing ? '生理期第' : '週期第'}</text>
+        <text x="${C}" y="${C + 22}" text-anchor="middle" class="pr-b">${big}</text>
+        <text x="${C}" y="${C + 46}" text-anchor="middle" class="pr-s">天</text></svg>`;
+    }
+    let prYear = String(new Date().getFullYear());
+    function renderPeriod() {
+      const box = document.getElementById('periodBody'); if (!box) return;
+      const t = state.today, st = periodStats(state.periods, t);
+      const nextTxt = st.next ? (st.toNext > 0 ? `預計 ${jMd(st.next)} 來（還有 ${st.toNext} 天）` : st.toNext === 0 ? '預計今天來' : `比預計晚了 ${-st.toNext} 天`) : '記第一次之後就會開始預估';
+      const reg = !st.recent.length ? '紀錄 2 次以上就能看規律度'
+        : !st.okLen ? '有週期不在 21–35 天之間，建議留意，持續這樣可以諮詢醫師'
+        : !st.okP ? '有經期不在 2–7 天之間，建議留意，持續這樣可以諮詢醫師'
+        : st.spread !== null && st.spread > 7 ? `最近週期長短相差 ${st.spread} 天，稍微不規律，可以持續觀察`
+        : `規律：最近週期長短相差 ${st.spread ?? 0} 天以內，都在一般範圍`;
+      const rng = a => a.length ? (Math.min(...a) === Math.max(...a) ? `每次都 ${a[0]} 天` : `${Math.min(...a)}～${Math.max(...a)} 天`) : '—';
+      const nextEnd = st.next ? jAdd(st.next, st.pavg - 1) : null;
+      const wOf = (a, b) => state.dailyLogs.filter(r => r.weight != null && r.log_date >= a && r.log_date <= b).sort((x, y) => x.log_date.localeCompare(y.log_date)).map(r => Number(r.weight));
+      const wDelta = r => { const end = r.end_date || jAdd(r.start_date, st.pavg - 1);
+        const pre = wOf(jAdd(r.start_date, -5), jAdd(r.start_date, -1)).slice(-1)[0], during = wOf(r.start_date, jAdd(end, 2));
+        if (pre == null || !during.length) return null; return Math.round((Math.max(...during) - pre) * 10) / 10; };
+      const maxLen = Math.max(36, ...st.cycles.map(c => c.len), st.day || 0);
+      const rows = st.list.map((r, k) => { const nx = st.list[k + 1], len = nx ? jDiff(r.start_date, nx.start_date) : null, cur = !nx;
+        const pl = r.end_date ? jDiff(r.start_date, r.end_date) + 1 : (cur && st.ongoing ? null : st.pavg);
+        return { r, len, cur, pl, d: wDelta(r) }; }).reverse();
+      const years = [...new Set(rows.map(x => x.r.start_date.slice(0, 4)))];
+      if (!years.includes(prYear) && prYear !== 'all') prYear = years[0] || 'all';
+      const shown = prYear === 'all' ? rows : rows.filter(x => x.r.start_date.startsWith(prYear));
+      const tl = shown.map(({ r, len, cur, pl, d }) => {
+        const sh = cur ? Math.max(st.day || 1, 1) : len, pw = (pl || st.pavg) / maxLen * 100, cw = sh / maxLen * 100, ew = cur ? Math.max(0, st.avg - sh) / maxLen * 100 : 0;
+        return `<div class="pt-row" onclick="openPeriod(${r.id})">
+          <div class="pt-m"><b>${+r.start_date.slice(5, 7)}月</b><span>${jMdS(r.start_date)}</span></div>
+          <div class="pt-mid"><div class="pt-bar"><i class="pt-c" style="width:${cw}%"></i>${ew ? `<i class="pt-e" style="left:${cw}%;width:${ew}%"></i>` : ''}<i class="pt-p" style="width:${pw}%"></i></div>
+            <div class="pt-sub">${r.end_date ? `${jMdS(r.start_date)}～${jMdS(r.end_date)}・經期 ${pl} 天` : cur && st.ongoing ? '生理期中' : `經期約 ${st.pavg} 天`}${d != null ? `<span class="pt-w ${d > 0 ? 'up' : 'dn'}">體重 ${d > 0 ? '+' : ''}${d.toFixed(1)}</span>` : ''}${r.note ? `<span class="pt-note">${esc(r.note)}</span>` : ''}</div></div>
+          <div class="pt-n">${cur ? `<b>${st.day}</b><span>天・進行中</span>` : `<b>${len}</b><span>天週期</span>`}</div></div>`; }).join('');
+      const dws = rows.map(x => x.d).filter(x => x != null), avgD = dws.length ? Math.round(dws.reduce((a, b) => a + b, 0) / dws.length * 10) / 10 : null;
+      const ongoingDay = st.ongoing ? jDiff(st.ongoing.start_date, t) + 1 : 0;
+      box.innerHTML = `
+        <div class="card pr-main"><div class="pr-wrap">${periodRing(st, t)}</div>
+          <div class="pr-next">${PR_FLOWER(PR.p, 18)} ${st.ongoing ? `生理期第 ${ongoingDay} 天・平均 ${st.pavg} 天` : nextTxt}</div>
+          <div class="pr-btns">${st.ongoing && !st.ongoing.end_date ? `<button class="btn" onclick="periodPickDay('end')">生理期結束了</button>` : `<button class="btn pr-go" onclick="periodPickDay('start')">${PR_FLOWER('#fff', 18)} 生理期來了</button>`}<button class="btn btn-outline" onclick="openPeriod(null)">補登一筆</button></div></div>
+        <div class="card"><h3 class="card-title" style="margin-bottom:12px;">${PR_FLOWER(PR.p, 18)} 平均與預估</h3>
+          <div class="pa-two"><div class="pa-s"><span>平均週期</span><b>${st.recent.length ? st.avg : '—'}<small>天</small></b><em>${rng(st.lens)}・最近 ${st.recent.length} 次</em></div>
+            <div class="pa-s rose"><span>平均經期</span><b>${st.pavg}<small>天</small></b><em>${rng(st.plens)}</em></div></div>
+          ${st.next ? `<div class="pa-next">${PR_FLOWER(PR.p, 22)}<div><span>下次預估</span><b>${jMd(st.next)} ～ ${jMdS(nextEnd)}</b></div><i>${st.toNext > 0 ? `還有 ${st.toNext} 天` : st.toNext === 0 ? '今天' : `晚了 ${-st.toNext} 天`}</i></div>` : ''}
+          <div class="pr-reg">${/^規律/.test(reg) ? PR_OK : PR_WARN}<span>${reg}</span></div>
+          ${avgD != null ? `<div class="pr-reg" style="background:${PR.bg}">${PR_FLOWER(PR.p, 18)}<span>${Math.abs(avgD) < 0.2 ? '經期前後體重變化不大' : `經期體重平均 ${avgD > 0 ? '+' : ''}${avgD.toFixed(1)} kg（和經期前比）`}，通常結束後一週內會回來</span></div>` : ''}</div>
+        <div class="card"><div class="card-header" style="margin-bottom:0;"><h3 class="card-title">🗓 週期紀錄</h3>
+          ${years.length ? `<label class="pt-yrw">${prYear === 'all' ? '全部年份' : prYear + ' 年'} ▾<select onchange="prYear=this.value;renderPeriod()" aria-label="選擇年份">${years.map(y => `<option value="${y}" ${prYear === y ? 'selected' : ''}>${y} 年</option>`).join('')}${years.length > 1 ? `<option value="all" ${prYear === 'all' ? 'selected' : ''}>全部年份</option>` : ''}</select></label>` : ''}</div>
+          ${tl ? `<div class="pt-legend"><span><i style="background:${PR.p}"></i>經期</span><span><i style="background:${PR.past}"></i>週期</span><span><i class="dash"></i>預估</span><span class="pt-w up" style="margin:0">體重</span>＝經期中最高和經期前比</div>
+            <div class="pt-box"><div class="pt-scroll" id="ptScroll">${tl}</div><div class="pt-track" id="ptTrack"><div class="pt-thumb" id="ptThumb"></div></div></div>
+            <div class="list-sub" style="margin-top:8px;">點一筆可以修改・右邊拖曳桿可以上下拉</div>` : '<div class="list-sub" style="padding:14px 0;">還沒有紀錄，按上面「生理期來了」開始記</div>'}</div>
+        <div class="list-sub" style="margin:0 4px 16px;">一般參考：週期 21–35 天、經期 2–7 天，週期長短相差 7 天以內算規律。這裡只是記錄和提醒，身體有不舒服還是以醫師判斷為準。</div>`;
+      ptScrollBar(document.getElementById('ptScroll'), document.getElementById('ptTrack'), document.getElementById('ptThumb'));
+    }
+    function ptScrollBar(sc, tr, th) {
+      if (!sc) return;
+      const sync = () => { const h = sc.clientHeight, H = sc.scrollHeight, T = tr.clientHeight;
+        if (H <= h + 2) { tr.style.display = 'none'; sc.classList.add('end'); return; }
+        tr.style.display = ''; const tt = Math.max(28, T * h / H); th.style.height = tt + 'px';
+        th.style.top = ((T - tt) * sc.scrollTop / (H - h)) + 'px'; sc.classList.toggle('end', sc.scrollTop >= H - h - 2); };
+      sc.addEventListener('scroll', sync, { passive: true }); requestAnimationFrame(sync);
+      let drag = null;
+      const yOf = e => (e.touches ? e.touches[0] : e).clientY;
+      const go = y => { const r = tr.getBoundingClientRect(), tt = th.offsetHeight; const f = Math.min(1, Math.max(0, (y - r.top - drag) / (r.height - tt))); sc.scrollTop = f * (sc.scrollHeight - sc.clientHeight); };
+      const down = e => { const r = th.getBoundingClientRect(), y = yOf(e); drag = (y >= r.top && y <= r.bottom) ? y - r.top : th.offsetHeight / 2; go(y); if (e.cancelable) e.preventDefault(); };
+      const move = e => { if (drag === null) return; go(yOf(e)); if (e.cancelable) e.preventDefault(); };
+      tr.addEventListener('touchstart', down, { passive: false }); tr.addEventListener('touchmove', move, { passive: false }); tr.addEventListener('touchend', () => drag = null);
+      tr.addEventListener('mousedown', down); window.addEventListener('mousemove', move); window.addEventListener('mouseup', () => drag = null);
+    }
+    // 「生理期來了／結束了」：今天、昨天、前天、大前天，或選更早的日期
+    function periodPickDay(kind) {
+      const t = state.today;
+      const opts = [0, 1, 2, 3].map(k => { const d = jAdd(t, -k); return `<button type="button" class="pr-day" onclick="periodSave('${kind}','${d}')"><b>${['今天', '昨天', '前天', '大前天'][k]}</b><span>${jMdS(d)}</span></button>`; }).join('');
+      openEditModal(kind === 'start' ? '生理期哪天來的？' : '生理期哪天結束的？', `<div class="pr-days">${opts}</div>
+        <div class="list-sub" style="margin:14px 0 6px;">更早的日期</div><div class="form-row"><input type="date" id="prPick" max="${t}" /></div>`, { type: 'periodPick', kind });
+    }
+    async function periodSave(kind, d) {
+      const st = periodStats(state.periods, state.today);
+      if (d > state.today) return showToast('不能選未來的日期');
+      if (kind === 'start') {
+        if (st.list.some(r => Math.abs(jDiff(r.start_date, d)) <= 7)) return showToast('這幾天已經記過開始了，可以點下面的紀錄修改');
+        const { data, error } = await sb.from('joan_periods').insert({ start_date: d }).select().single();
+        if (error) { console.error(error); return showToast('儲存失敗，請確認已執行最新 SQL'); }
+        state.periods.push(data); showToast(`已記下 ${jMdS(d)} 開始 ✓`);
+      } else {
+        if (d < st.ongoing.start_date) return showToast('結束日不能早於開始日');
+        await sb.from('joan_periods').update({ end_date: d }).eq('id', st.ongoing.id);
+        st.ongoing.end_date = d; showToast(`已記下 ${jMdS(d)} 結束 ✓`);
+      }
+      closeEditModal(); renderAll();
+    }
+    function openPeriod(id) {
+      const r = id ? state.periods.find(x => x.id === id) : null;
+      openEditModal(r ? '✎ 編輯生理期' : '補登生理期', `
+        <div class="list-sub" style="margin-bottom:4px;">開始日</div><div class="form-row"><input type="date" id="prS" value="${r ? r.start_date : state.today}" /></div>
+        <div class="list-sub" style="margin-bottom:4px;">結束日（還沒結束就空白）</div><div class="form-row"><input type="date" id="prE" value="${r && r.end_date ? r.end_date : ''}" /></div>
+        <div class="form-row"><input id="prN" value="${r ? esc(r.note || '') : ''}" placeholder="備註（選填）" /></div>
+        ${r ? `<button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deletePeriod(${r.id})">刪除這一筆</button>` : ''}
+      `, { type: 'period', id: r ? r.id : null });
+    }
+    async function deletePeriod(id) {
+      if (!confirm('確定要刪除這一筆嗎？')) return;
+      await sb.from('joan_periods').delete().eq('id', id);
+      state.periods = state.periods.filter(r => r.id !== id); closeEditModal(); renderAll(); showToast('已刪除');
+    }
+
+    // ---------- 行程：停車位置、備註 ----------
+    function parkHtml(e) {
+      if (!e.parking) return '';
+      const link = (e.parking.match(/https?:\/\/\S+/) || [])[0];
+      const url = link || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.parking);
+      const label = link ? (e.parking.replace(link, '').trim() || '停車位置') : e.parking;
+      return `<a class="ev-loc ev-park" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🅿️ ${esc(label)}</a>`;
+    }
+    const evNoteHtml = e => e.note ? `<div class="ev-note">${esc(e.note)}</div>` : '';
+
     // ================= 總渲染 =================
     function renderAll() {
       renderHomeAndHealth();
@@ -1076,6 +1474,8 @@
       renderBaby();
       renderFinance();
       renderYarn();
+      renderTodos();
+      renderPeriod();
       renderCharts();
       if (state.openModalDate) openDayModal(state.openModalDate);
     }
@@ -1101,7 +1501,7 @@
               <div class="upcoming-item" onclick="jumpToEventDate('${e.event_date}')">
                 <div>
                   <div class="upcoming-meta">${tag} · ${formatDateTW(e.event_date)} ${e.event_time || ''}</div>
-                  <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${locHtml(e)}
+                  <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${evNoteHtml(e)}${locHtml(e)}${parkHtml(e)}
                 </div>
                 <span style="color:var(--accent); font-weight:700;">›</span>
               </div>`;
@@ -1276,8 +1676,9 @@
     function switchCalSub(sub) {
       state.calSub = sub;
       document.querySelectorAll('[data-csub]').forEach(b => b.classList.toggle('active', b.dataset.csub === sub));
-      document.getElementById('cal-month-wrap').classList.toggle('hidden', sub === 'upcoming');
+      document.getElementById('cal-month-wrap').classList.toggle('hidden', sub === 'upcoming' || sub === 'todo');
       document.getElementById('cal-upcoming-wrap').classList.toggle('hidden', sub !== 'upcoming');
+      document.getElementById('cal-todo-wrap').classList.toggle('hidden', sub !== 'todo');
       document.getElementById('shiftStampBar').classList.toggle('hidden', sub !== 'shift');
       document.getElementById('calSelectedCard').classList.toggle('hidden', sub === 'shift');
       renderCalendar();
@@ -1418,8 +1819,10 @@
           sh === 'OFF' ? 'shift-off' : ''
         ].join(' ');
         const shHtml = sh === '上班' ? '<span class="shift-badge work">上班</span>' : (sh === 'OFF' ? '<span class="shift-badge off">OFF</span>' : '');
-        const evHtml = evs.slice(0, 2).map(e => `<div class="cal-event-pill">${esc(e.title)}</div>`).join('')
-          + (evs.length > 2 ? `<div style="font-size:9px; color:var(--accent); font-weight:700;">+${evs.length - 2}</div>` : '');
+        const tds = state.calSub === 'shift' ? [] : state.todos.filter(t => t.status !== '完成' && t.due_date === ds);
+        const items = [...evs.map(e => `<div class="cal-event-pill">${esc(e.title)}</div>`), ...tds.map(t => `<div class="cal-todo">${esc(t.title)}</div>`)];
+        const evHtml = items.slice(0, 2).join('')
+          + (items.length > 2 ? `<div style="font-size:9px; color:var(--accent); font-weight:700;">+${items.length - 2}</div>` : '');
         html += `<div class="${cls}" onclick="onCalDateClick('${ds}')"><span class="cal-num">${day}</span>${hol ? `<span class="holiday-label">${hol}</span>` : ''}${shHtml}${evHtml}</div>`;
       }
       document.getElementById('calGrid').innerHTML = html;
@@ -1437,7 +1840,7 @@
             <div class="upcoming-item">
               <div>
                 <div class="upcoming-meta">${e.event_time || '全天'} · ${esc(e.category)}</div>
-                <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${locHtml(e)}
+                <div class="upcoming-title">${catIcon(e.category)} ${esc(e.title)}</div>${evNoteHtml(e)}${locHtml(e)}${parkHtml(e)}
               </div>
               <div class="item-actions">
                 <button class="icon-btn edit" onclick="openEditEvent(${e.id})">✎</button>
@@ -1445,6 +1848,8 @@
               </div>
             </div>`).join('')
         : '<div class="list-sub">這一天沒有私人行程</div>';
+      const selTodos = state.todos.filter(t => t.status !== '完成' && t.due_date === sel);
+      if (selTodos.length) document.getElementById('calSelEventList').innerHTML += `<div class="list-sub" style="margin:10px 0 0; font-weight:700;">這天到期的待辦</div>` + selTodos.map(todoItem).join('');
 
       const futureEvs = state.events.filter(e => daysDiffFromToday(e.event_date) >= 0);
       document.getElementById('calUpcomingFullList').innerHTML = futureEvs.length
@@ -1499,9 +1904,11 @@
       const category = document.getElementById('evCategory').value;
       const event_time = document.getElementById('evTime').value || '';
       const location = document.getElementById('evLocation').value.trim();
+      const parking = document.getElementById('evParking').value.trim() || null;
+      const note = document.getElementById('evNote').value.trim() || null;
       if (!title) return showToast('請輸入行程內容');
-      const { data, error } = await sb.from('joan_events').insert({ event_date: state.calSelectedDate, event_time, category, title, location }).select().single();
-      if (error) { console.error(error); return showToast('新增失敗，請檢查網路後再試一次'); }
+      const { data, error } = await sb.from('joan_events').insert({ event_date: state.calSelectedDate, event_time, category, title, location, parking, note }).select().single();
+      if (error) { console.error(error); return showToast('新增失敗，請確認已執行最新 SQL'); }
       if (data) {
         state.events.push(data);
         state.events.sort((a, b) => a.event_date.localeCompare(b.event_date) || (a.event_time || '').localeCompare(b.event_time || ''));
@@ -1509,6 +1916,8 @@
       document.getElementById('evTitle').value = '';
       document.getElementById('evTime').value = '';
       document.getElementById('evLocation').value = '';
+      document.getElementById('evParking').value = '';
+      document.getElementById('evNote').value = '';
       renderAll();
       showToast('已加入行程 📅');
     }
@@ -1558,13 +1967,17 @@
       document.getElementById('bShoeTip').textContent = latestFoot
         ? `實測腳長 ${latestFoot.foot_cm} cm → 建議選購鞋內長約 ${(Number(latestFoot.foot_cm) + 0.8).toFixed(1)} cm`
         : '建議鞋長：測量時填腳長就會自動推估';
+      const latestSize = sortedBaby.find(r => r.size_note), latestShoe = sortedBaby.find(r => r.shoe_note);
+      document.getElementById('bSizeNote').innerHTML = (latestSize ? `<div><b>👕 現在穿</b>${esc(latestSize.size_note)}<span class="list-sub">（${latestSize.record_date.slice(5).replace('-', '/')}）</span></div>` : '')
+        + (latestShoe ? `<div><b>👟 鞋子</b>${esc(latestShoe.shoe_note)}<span class="list-sub">（${latestShoe.record_date.slice(5).replace('-', '/')}）</span></div>` : '');
 
       document.getElementById('babyHistoryList').innerHTML = sortedBaby.length
         ? sortedBaby.map(r => `
             <div class="list-item">
               <div>
                 <div class="list-main">${r.record_date}（${calcBabyAge(r.record_date).text}）</div>
-                <div class="list-sub">身高 ${r.height_cm || '—'} cm · 體重 ${r.weight_kg || '—'} kg ${r.head_cm ? `· 頭圍 ${r.head_cm} cm` : ''}${r.foot_cm ? ` · 腳長 ${r.foot_cm} cm` : ''}</div>
+                <div class="list-sub">${[r.height_cm ? `身高 ${r.height_cm} cm` : '', r.weight_kg ? `體重 ${r.weight_kg} kg` : '', r.head_cm ? `頭圍 ${r.head_cm} cm` : '', r.foot_cm ? `腳長 ${r.foot_cm} cm` : ''].filter(Boolean).join(' · ') || '尺寸備註'}</div>
+                ${r.size_note ? `<div class="list-sub">👕 ${esc(r.size_note)}</div>` : ''}${r.shoe_note ? `<div class="list-sub">👟 ${esc(r.shoe_note)}</div>` : ''}
               </div>
               <div class="item-actions">
                 <button class="icon-btn edit" onclick="openEditBaby(${r.id})">✎</button>
@@ -2000,7 +2413,7 @@
     }
 
     function switchHealthSub(sub) {
-      ['overview', 'meals', 'daily', 'trend'].forEach(s => {
+      ['overview', 'meals', 'daily', 'period', 'trend'].forEach(s => {
         document.getElementById(`health-${s}`).classList.toggle('hidden', s !== sub);
         document.querySelector(`.pill-tab[data-sub="${s}"]`).classList.toggle('active', s === sub);
       });
@@ -2093,7 +2506,9 @@
       openEditModal('✎ 編輯栗子測量紀錄', `
         <div class="form-row"><input type="date" id="edBDate" value="${r.record_date}" /></div>
         <div class="form-row"><input type="number" step="0.1" id="edBH" value="${r.height_cm ?? ''}" placeholder="身高 (cm)" /><input type="number" step="0.1" id="edBW" value="${r.weight_kg ?? ''}" placeholder="體重 (kg)" /></div>
+        <div class="form-row"><input id="edBSize" value="${esc(r.size_note || '')}" placeholder="👕 衣服尺寸備註（衣服、褲子、尿布）" /></div>
         <div class="form-row"><input type="number" step="0.1" id="edBHead" value="${r.head_cm ?? ''}" placeholder="頭圍 (cm)" /><input type="number" step="0.1" id="edBFoot" value="${r.foot_cm ?? ''}" placeholder="腳長 (cm)" /></div>
+        <div class="form-row"><input id="edBShoe" value="${esc(r.shoe_note || '')}" placeholder="👟 鞋子備註（品牌、尺碼）" /></div>
       `, { type: 'baby', id });
     }
 
@@ -2162,7 +2577,9 @@
       openEditModal('✎ 編輯行程', `
         <div class="form-row"><input type="date" id="edEDate" value="${e.event_date}" /><input type="time" id="edETime" value="${e.event_time || ''}" style="max-width:130px;" /></div>
         <div class="form-row"><select id="edECat" style="max-width:125px;">${cats}</select><input id="edETitle" value="${esc(e.title)}" /></div>
-        <div class="form-row"><input id="edELoc" value="${esc(e.location || '')}" placeholder="📍 地點（選填）" /></div>
+        <div class="list-sub" style="margin-bottom:4px;">📍 地點</div><div class="form-row"><input id="edELoc" value="${esc(e.location || '')}" placeholder="選填" /></div>
+        <div class="list-sub" style="margin-bottom:4px;">🅿️ 停車位置</div><div class="form-row"><input id="edEPark" value="${esc(e.parking || '')}" placeholder="選填，Google 地圖連結或停車場名稱" /></div>
+        <div class="list-sub" style="margin-bottom:4px;">📝 備註</div><div class="form-row"><input id="edENote" value="${esc(e.note || '')}" placeholder="選填" /></div>
       `, { type: 'event', id });
     }
 
@@ -2197,7 +2614,9 @@
           height_cm: parseFloat(document.getElementById('edBH').value) || null,
           weight_kg: parseFloat(document.getElementById('edBW').value) || null,
           head_cm: parseFloat(document.getElementById('edBHead').value) || null,
-          foot_cm: parseFloat(document.getElementById('edBFoot').value) || null
+          foot_cm: parseFloat(document.getElementById('edBFoot').value) || null,
+          size_note: document.getElementById('edBSize').value.trim() || null,
+          shoe_note: document.getElementById('edBShoe').value.trim() || null
         };
         await sb.from('baby_records').update(patch).eq('id', ctx.id);
         Object.assign(state.babyRecords.find(x => x.id === ctx.id), patch);
@@ -2244,13 +2663,39 @@
         if (patch.rec_type === 'cost') patch.cost = null;
         await sb.from('joan_yarn').update(patch).eq('id', ctx.id);
         Object.assign(state.yarn.find(x => x.id === ctx.id), patch);
+      } else if (ctx.type === 'todo') {
+        const patch = { title: document.getElementById('edTdTitle').value.trim(), due_date: document.getElementById('edTdDue').value || null,
+          priority: document.getElementById('edTdPri').value, note: document.getElementById('edTdNote').value.trim() || null };
+        if (!patch.title) return showToast('請輸入待辦內容');
+        const { error } = await sb.from('joan_todos').update(patch).eq('id', ctx.id);
+        if (error) { console.error(error); return showToast('儲存失敗，請再試一次'); }
+        Object.assign(state.todos.find(x => x.id === ctx.id), patch);
+      } else if (ctx.type === 'periodPick') {
+        const d = document.getElementById('prPick').value;
+        if (!d) return showToast('請點上面的日期，或選一個更早的日期');
+        return periodSave(ctx.kind, d);
+      } else if (ctx.type === 'period') {
+        const rec = { start_date: document.getElementById('prS').value, end_date: document.getElementById('prE').value || null, note: document.getElementById('prN').value.trim() || null };
+        if (!rec.start_date) return showToast('請填開始日');
+        if (rec.end_date && rec.end_date < rec.start_date) return showToast('結束日不能早於開始日');
+        if (ctx.id) {
+          const { error } = await sb.from('joan_periods').update(rec).eq('id', ctx.id);
+          if (error) { console.error(error); return showToast('儲存失敗，請確認已執行最新 SQL'); }
+          Object.assign(state.periods.find(x => x.id === ctx.id), rec);
+        } else {
+          const { data, error } = await sb.from('joan_periods').insert(rec).select().single();
+          if (error) { console.error(error); return showToast('儲存失敗，請確認已執行最新 SQL'); }
+          state.periods.push(data);
+        }
       } else if (ctx.type === 'event') {
         const patch = {
           event_date: document.getElementById('edEDate').value,
           event_time: document.getElementById('edETime').value || '',
           category: document.getElementById('edECat').value,
           title: document.getElementById('edETitle').value.trim(),
-          location: document.getElementById('edELoc').value.trim()
+          location: document.getElementById('edELoc').value.trim(),
+          parking: document.getElementById('edEPark').value.trim() || null,
+          note: document.getElementById('edENote').value.trim() || null
         };
         await sb.from('joan_events').update(patch).eq('id', ctx.id);
         Object.assign(state.events.find(x => x.id === ctx.id), patch);
@@ -2470,10 +2915,13 @@
       const weight_kg = parseFloat(document.getElementById('bRecW').value) || null;
       const head_cm = parseFloat(document.getElementById('bRecHead').value) || null;
       const foot_cm = parseFloat(document.getElementById('bRecFoot').value) || null;
-      if (!height_cm && !weight_kg) return showToast('請至少填寫身高或體重');
-      const { data } = await sb.from('baby_records').insert({ record_date, height_cm, weight_kg, head_cm, foot_cm }).select().single();
+      const size_note = document.getElementById('bRecSize').value.trim() || null;
+      const shoe_note = document.getElementById('bRecShoe').value.trim() || null;
+      if (!height_cm && !weight_kg && !head_cm && !foot_cm && !size_note && !shoe_note) return showToast('請至少填一項');
+      const { data, error } = await sb.from('baby_records').insert({ record_date, height_cm, weight_kg, head_cm, foot_cm, size_note, shoe_note }).select().single();
+      if (error) { console.error(error); return showToast('儲存失敗，請確認已執行最新 SQL'); }
       if (data) state.babyRecords.push(data);
-      ['bRecH', 'bRecW', 'bRecHead', 'bRecFoot'].forEach(id => document.getElementById(id).value = '');
+      ['bRecH', 'bRecW', 'bRecHead', 'bRecFoot', 'bRecSize', 'bRecShoe'].forEach(id => document.getElementById(id).value = '');
       renderAll();
       showToast('已儲存測量紀錄');
     }
