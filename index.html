@@ -73,6 +73,37 @@
     .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fm-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; }
+    .fm-arrow, .fm-title { border: 1px solid var(--primary); background: var(--card); color: var(--text); border-radius: 12px; font: inherit; cursor: pointer; }
+    .fm-arrow { width: 40px; height: 38px; font-size: 18px; }
+    .fm-title { height: 38px; padding: 0 18px; font-weight: 700; font-size: 15px; }
+    .fm-pick { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin: -4px 0 14px; box-shadow: var(--shadow); }
+    .fm-pick .fp-y { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; }
+    .fm-pick .fp-y button { border: 0; background: var(--soft); border-radius: 10px; width: 36px; height: 32px; font-size: 16px; color: var(--text); cursor: pointer; }
+    .fm-pick .fp-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .fm-pick .fp-g button { border: 1px solid var(--border); background: var(--card); border-radius: 10px; padding: 9px 0; font: inherit; font-size: 14px; color: var(--text); cursor: pointer; position: relative; }
+    .fm-pick .fp-g button.on { background: var(--primary); border-color: var(--primary); font-weight: 700; }
+    .fm-pick .fp-g button.now { border-color: var(--accent); }
+    .fm-pick .fp-g button.has::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); }
+    .fm-pick .fp-today { margin-top: 10px; width: 100%; border: 0; background: var(--soft); border-radius: 10px; padding: 8px; font: inherit; color: var(--text); cursor: pointer; }
+    .fm-year { width: auto; padding: 4px 10px; font-size: 14px; border-radius: 10px; }
+    .fp-lg { margin-top: 10px; }
+    .fp-lg .fp-r { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px dashed var(--border); cursor: pointer; font-size: 14px; }
+    .fp-lg .fp-r:last-child { border-bottom: 0; }
+    .fp-lg .fp-r.on { background: var(--soft); border-radius: 10px; }
+    .fp-lg .fp-d { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .fp-lg .fp-n { flex: 1; min-width: 0; }
+    .fp-lg .fp-v { color: var(--text); font-weight: 600; }
+    .fp-lg .fp-p { width: 42px; text-align: right; color: var(--muted); font-size: 13px; }
+    .fc-chip { border: 1px solid var(--primary); background: var(--soft); color: var(--accent); border-radius: 12px; padding: 2px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+    .fg-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 10px; }
+    .fg-strip button { border: 1px solid transparent; border-radius: 10px; padding: 4px 0 5px; font: inherit; font-size: 11px; color: var(--muted); background: #F7F1F3; cursor: pointer; line-height: 1.35; }
+    .fg-strip button b { display: block; font-size: 14px; color: var(--text); }
+    .fg-strip button.good { background: #EEF4EF; } .fg-strip button.good b { color: var(--success); }
+    .fg-strip button.bad { background: #FBEAEC; } .fg-strip button.bad b { color: var(--danger); }
+    .fg-strip button.cur { border: 1px dashed var(--accent); }
+    .fg-strip button.sel { border: 1.5px solid var(--accent); }
+    .fg-strip button.none b { color: #CDBFC3; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .stat-box { background: var(--soft); border-radius: 14px; padding: 12px 14px; border: 1px solid #F6EBEE; }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -885,14 +916,21 @@
     <section id="tab-finance" class="hidden">
       <div class="card-header" style="margin-bottom:12px;">
         <h2 style="margin:0; font-size:22px;">記帳 · 收支明細</h2>
-        <input type="month" id="finMonthFilter" style="width:auto; padding:6px 10px; font-size:13px;" onchange="renderFinance()" />
+        <input type="hidden" id="finMonthFilter" />
       </div>
+      <div class="fm-bar">
+        <button type="button" class="fm-arrow" onclick="finShiftMonth(-1)" aria-label="上個月">‹</button>
+        <button type="button" class="fm-title" id="finMonthBtn" onclick="toggleFinPicker()">2026 年 12 月 ▾</button>
+        <button type="button" class="fm-arrow" onclick="finShiftMonth(1)" aria-label="下個月">›</button>
+      </div>
+      <div id="finPicker" class="fm-pick hidden"></div>
 
       <div class="card">
-        <div class="grid-3">
-          <div class="stat-box"><div class="stat-label">本月支出</div><div class="stat-value" style="font-size:17px; color:var(--danger);" id="finExp">$0</div></div>
-          <div class="stat-box"><div class="stat-label">本月收入</div><div class="stat-value" style="font-size:17px; color:var(--success);" id="finInc">$0</div></div>
-          <div class="stat-box"><div class="stat-label">本月結餘</div><div class="stat-value" style="font-size:17px;" id="finBal">$0</div></div>
+        <div class="grid-2">
+          <div class="stat-box"><div class="stat-label">收入</div><div class="stat-value" style="font-size:18px; color:var(--success);" id="finInc">$0</div></div>
+          <div class="stat-box"><div class="stat-label">支出</div><div class="stat-value" style="font-size:18px; color:var(--danger);" id="finExp">$0</div></div>
+          <div class="stat-box"><div class="stat-label">結餘</div><div class="stat-value" style="font-size:18px;" id="finBal">$0</div></div>
+          <div class="stat-box"><div class="stat-label">儲蓄率</div><div class="stat-value" style="font-size:18px;" id="finRate">—</div></div>
         </div>
       </div>
 
@@ -909,6 +947,32 @@
         <div id="reportCats"></div>
         <div class="list-sub" id="reportInfo" style="margin-top:12px; line-height:1.7;"></div>
         <div class="list-sub" style="margin-top:8px;">💡 等第看儲蓄率：A+ 30% 以上 · A 20% · B 10% · C 打平 · D 透支。每月 1 號 LINE 會推播上個月的成績單。</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🍩 支出分類</h3>
+          <span class="list-sub">點分類看明細</span>
+        </div>
+        <div id="finPieWrap">
+          <div style="position:relative; height:190px;"><canvas id="finPie" role="img" aria-label="支出分類圓餅圖"></canvas></div>
+          <div id="finPieLg" class="fp-lg"></div>
+        </div>
+        <div id="finPieEmpty" class="list-sub hidden">這個月沒有支出</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📊 每月收支</h3>
+          <select id="finYearSel" class="fm-year" onchange="renderFinYear()"></select>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="stat-box"><div class="stat-label">全年結餘</div><div class="stat-value" style="font-size:17px;" id="finYBal">$0</div></div>
+          <div class="stat-box"><div class="stat-label">全年儲蓄率</div><div class="stat-value" style="font-size:17px;" id="finYRate">—</div></div>
+        </div>
+        <div style="position:relative; height:200px;"><canvas id="finBar" role="img" aria-label="每月收入支出長條圖"></canvas></div>
+        <div id="finGrades" class="fg-strip"></div>
+        <div class="list-sub" style="margin-top:6px;">每格是那個月的成績單等第（看儲蓄率）；點一格切到那個月</div>
       </div>
 
       <div class="card">
@@ -931,7 +995,7 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">📋 當月明細</h3>
-          <span class="list-sub" id="finCount">0 筆</span>
+          <span class="list-sub"><button type="button" id="finCatChip" class="fc-chip hidden" onclick="setFinCat('')"></button> <span id="finCount">0 筆</span></span>
         </div>
         <div id="finList"></div>
       </div>
@@ -1058,6 +1122,7 @@
 
     const nowDate = new Date();
     const state = {
+      finCat: '', finYear: 0, finYearAuto: true, finPickY: 0,
       today: getLocalDateStr(nowDate),
       profile: {
         start_weight: 69.0, start_date: '2026-11-10',
@@ -1996,9 +2061,20 @@
       const inc = list.filter(f => f.tx_type === 'income').reduce((s, f) => s + Number(f.amount || 0), 0);
       document.getElementById('finExp').textContent = `$${exp.toLocaleString()}`;
       document.getElementById('finInc').textContent = `$${inc.toLocaleString()}`;
-      document.getElementById('finBal').textContent = `$${(inc - exp).toLocaleString()}`;
-      document.getElementById('finCount').textContent = `${list.length} 筆`;
+      document.getElementById('finBal').textContent = `${inc - exp >= 0 ? '+' : '−'}$${Math.abs(inc - exp).toLocaleString()}`;
+      document.getElementById('finRate').textContent = inc ? `${Math.round((inc - exp) / inc * 100)}%` : '—';
+      const [fy, fmo] = m.split('-').map(Number);
+      document.getElementById('finMonthBtn').textContent = `${fy} 年 ${fmo} 月 ▾`;
+      if (!list.some(f => f.tx_type === 'expense' && (f.category || '其他') === state.finCat)) state.finCat = '';
+      const shown = state.finCat ? list.filter(f => f.tx_type === 'expense' && (f.category || '其他') === state.finCat) : list;
+      document.getElementById('finCount').textContent = `${shown.length} 筆`;
+      const chip = document.getElementById('finCatChip');
+      chip.classList.toggle('hidden', !state.finCat); chip.textContent = `只看：${state.finCat} ✕`;
       renderFinanceReport(m);
+      renderFinPie(m, list);
+      if (!state.finYear || state.finYearAuto) { state.finYear = fy; state.finYearAuto = true; }
+      renderFinYear();
+      if (!document.getElementById('finPicker').classList.contains('hidden')) drawFinPicker();
 
       const curM = state.today.slice(0, 7);
       const curList = state.finance.filter(f => f.tx_date && f.tx_date.startsWith(curM));
@@ -2007,8 +2083,8 @@
       document.getElementById('homeMonthExp').textContent = `$${curExp.toLocaleString()}`;
       document.getElementById('homeMonthBal').textContent = `$${(curInc - curExp).toLocaleString()}`;
 
-      document.getElementById('finList').innerHTML = list.length
-        ? list.map(f => `
+      document.getElementById('finList').innerHTML = shown.length
+        ? shown.map(f => `
             <div class="list-item">
               <div>
                 <div class="list-main">${esc(f.title)} <span class="tag">${esc(f.category)}</span></div>
@@ -2023,6 +2099,81 @@
               </div>
             </div>`).join('')
         : '<div class="list-sub">這個月還沒有記帳紀錄</div>';
+    }
+
+    // ===== 記帳：月份切換、支出分類圓餅圖、每月收支 =====
+    const FIN_COLORS = ['#C2909C', '#E3B7A6', '#A9BFA8', '#C9B8D6', '#E8D3A9', '#9FB8C8', '#E7A9B6', '#B8A99A', '#D6C3C9', '#A7C4BC', '#D9B08C', '#B5B5C9'];
+    let finPieInst = null, finBarInst = null;
+    function finMonth() { return document.getElementById('finMonthFilter').value || state.today.slice(0, 7); }
+    function finGoMonth(y, mo) { document.getElementById('finMonthFilter').value = `${y}-${String(mo).padStart(2, '0')}`; state.finYearAuto = true; renderFinance(); }
+    function finShiftMonth(k) { const [y, mo] = finMonth().split('-').map(Number); const d = new Date(y, mo - 1 + k, 1); finGoMonth(d.getFullYear(), d.getMonth() + 1); }
+    function toggleFinPicker() { const el = document.getElementById('finPicker'); el.classList.toggle('hidden'); if (!el.classList.contains('hidden')) { state.finPickY = +finMonth().slice(0, 4); drawFinPicker(); } }
+    function drawFinPicker() {
+      const el = document.getElementById('finPicker'), Y = state.finPickY || +finMonth().slice(0, 4), cur = finMonth(), now = state.today.slice(0, 7);
+      const has = new Set(state.finance.map(f => (f.tx_date || '').slice(0, 7)));
+      el.innerHTML = `<div class="fp-y"><button type="button" onclick="state.finPickY=${Y - 1};drawFinPicker()">‹</button><span>${Y} 年</span><button type="button" onclick="state.finPickY=${Y + 1};drawFinPicker()">›</button></div>
+        <div class="fp-g">${Array.from({ length: 12 }, (_, i) => { const k = `${Y}-${String(i + 1).padStart(2, '0')}`;
+          return `<button type="button" class="${k === cur ? 'on' : ''} ${k === now ? 'now' : ''} ${has.has(k) ? 'has' : ''}" onclick="document.getElementById('finPicker').classList.add('hidden');finGoMonth(${Y},${i + 1})">${i + 1} 月</button>`; }).join('')}</div>
+        <button type="button" class="fp-today" onclick="document.getElementById('finPicker').classList.add('hidden');finGoMonth(${+now.slice(0, 4)},${+now.slice(5, 7)})">回到本月</button>`;
+    }
+    function setFinCat(c) {
+      state.finCat = state.finCat === c ? '' : c; renderFinance();
+      if (state.finCat) document.getElementById('finList').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function renderFinPie(m, list) {
+      const cats = {}; let tot = 0;
+      list.filter(f => f.tx_type === 'expense').forEach(f => { const c = f.category || '其他'; cats[c] = (cats[c] || 0) + Number(f.amount || 0); tot += Number(f.amount || 0); });
+      const keys = Object.keys(cats).sort((a, b) => cats[b] - cats[a]);
+      document.getElementById('finPieWrap').classList.toggle('hidden', !keys.length);
+      document.getElementById('finPieEmpty').classList.toggle('hidden', !!keys.length);
+      if (finPieInst) { finPieInst.destroy(); finPieInst = null; }
+      if (!keys.length || typeof Chart === 'undefined') { document.getElementById('finPieLg').innerHTML = ''; return; }
+      const col = i => FIN_COLORS[i % FIN_COLORS.length];
+      finPieInst = new Chart(document.getElementById('finPie'), {
+        type: 'doughnut',
+        data: { labels: keys, datasets: [{ data: keys.map(k => cats[k]), backgroundColor: keys.map((k, i) => col(i)), borderColor: '#fff', borderWidth: 2,
+          offset: keys.map(k => k === state.finCat ? 10 : 0) }] },
+        options: { maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false },
+            tooltip: { callbacks: { label: c => ` ${c.label} $${c.raw.toLocaleString()}（${Math.round(c.raw / tot * 100)}%）` } } },
+          onClick: (e, els) => { if (els.length) setFinCat(keys[els[0].index]); },
+          onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; } }
+      });
+      document.getElementById('finPieLg').innerHTML = keys.map((k, i) => `<div class="fp-r ${k === state.finCat ? 'on' : ''}" data-c="${esc(k)}">
+          <span class="fp-d" style="background:${col(i)}"></span><span class="fp-n">${esc(k)}</span><span class="fp-v">$${cats[k].toLocaleString()}</span><span class="fp-p">${Math.round(cats[k] / tot * 100)}%</span><span style="color:var(--muted)">›</span></div>`).join('');
+      document.querySelectorAll('#finPieLg .fp-r').forEach(r => r.onclick = () => setFinCat(r.dataset.c));
+    }
+    function renderFinYear() {
+      const sel = document.getElementById('finYearSel'), nowY = +state.today.slice(0, 4);
+      const ys = state.finance.map(f => +(f.tx_date || '').slice(0, 4)).filter(Boolean);
+      const minY = Math.min(nowY, ...ys), maxY = Math.max(nowY, ...ys);
+      if (sel.value && +sel.value !== state.finYear && document.activeElement === sel) { state.finYear = +sel.value; state.finYearAuto = false; }
+      const Y = state.finYear || nowY;
+      sel.innerHTML = Array.from({ length: maxY - minY + 1 }, (_, i) => maxY - i).map(y => `<option value="${y}" ${y === Y ? 'selected' : ''}>${y} 年</option>`).join('');
+      sel.onchange = () => { state.finYear = +sel.value; state.finYearAuto = false; renderFinYear(); };
+      const inc = Array(12).fill(0), exp = Array(12).fill(0);
+      state.finance.forEach(f => { if (!f.tx_date || +f.tx_date.slice(0, 4) !== Y) return; const i = +f.tx_date.slice(5, 7) - 1;
+        if (f.tx_type === 'income') inc[i] += Number(f.amount || 0); else if (f.tx_type === 'expense') exp[i] += Number(f.amount || 0); });
+      const TI = inc.reduce((a, b) => a + b, 0), TE = exp.reduce((a, b) => a + b, 0);
+      document.getElementById('finYBal').textContent = `${TI - TE >= 0 ? '+' : '−'}$${Math.abs(TI - TE).toLocaleString()}`;
+      document.getElementById('finYRate').textContent = TI ? `${Math.round((TI - TE) / TI * 100)}%` : '—';
+      if (finBarInst) { finBarInst.destroy(); finBarInst = null; }
+      if (typeof Chart !== 'undefined') finBarInst = new Chart(document.getElementById('finBar'), {
+        type: 'bar',
+        data: { labels: Array.from({ length: 12 }, (_, i) => `${i + 1}月`), datasets: [
+          { label: '收入', data: inc, backgroundColor: '#A9C7B2', borderRadius: 4, maxBarThickness: 14 },
+          { label: '支出', data: exp, backgroundColor: '#E3A9B4', borderRadius: 4, maxBarThickness: 14 }] },
+        options: { maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { boxWidth: 10, boxHeight: 10, color: '#9A848B', font: { size: 12 } } },
+            tooltip: { callbacks: { label: c => ` ${c.dataset.label} $${c.raw.toLocaleString()}` } } },
+          scales: { x: { grid: { display: false }, ticks: { color: '#9A848B', font: { size: 10 }, maxRotation: 0, autoSkip: false, callback: (v, i) => String(i + 1) } },
+            y: { beginAtZero: true, grid: { color: '#F3E4E8' }, ticks: { color: '#9A848B', font: { size: 11 }, callback: v => v >= 10000 ? (v / 10000) + '萬' : v.toLocaleString() } } },
+          onClick: (e, els) => { if (els.length) finGoMonth(Y, els[0].index + 1); } }
+      });
+      const cur = state.today.slice(0, 7), selM = finMonth();
+      document.getElementById('finGrades').innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const k = `${Y}-${String(i + 1).padStart(2, '0')}`, future = k > cur, g = financeGrade(inc[i], exp[i]);
+        const cls = future || g.grade === '—' ? 'none' : ['A+', 'A'].includes(g.grade) ? 'good' : g.grade === 'D' ? 'bad' : '';
+        return `<button type="button" class="${cls} ${k === cur ? 'cur' : ''} ${k === selM ? 'sel' : ''}" onclick="finGoMonth(${Y},${i + 1})">${i + 1}月<b>${future ? '·' : k === cur ? (g.grade === '—' ? '…' : g.grade) : g.grade}</b></button>`;
+      }).join('');
     }
 
     // 等第標準和 LINE 機器人一樣
